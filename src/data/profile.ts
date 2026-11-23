@@ -26,7 +26,7 @@ export const profile: Profile = {
   email: "tandapretelrafael2005@gmail.com",
   links: {
     github: "https://github.com/Ranta2025",
-    // TODO: add LinkedIn URL once the profile exists.
+    linkedin: "https://www.linkedin.com/in/rafael-tanda",
   },
   education: {
     degree: "B.Eng. in Computer Science (Ingeniería en Ciencias Informáticas)",
