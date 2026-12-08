@@ -1,25 +1,25 @@
-/* Design tokens: RantaDev brand (plum + neon). Always dark. */
+/* Design tokens: RantaDev brand (Matrix: green code rain on near-black). Always dark. */
 :root {
-  --bg: #1d1118;
-  --surface: #271621;
-  --text: #f6eff3;
-  --muted: #a78e9b;
-  --faint: #8a7380;
-  --line: #3a2131;
-  --accent: #f43888;
-  --accent-soft: rgba(244, 56, 136, 0.16);
-  --panel: #21131c;
-  --device: #120a12;
-  --device-bar: #2f1b28;
-  --device-edge: #563040;
+  --bg: #060b0a;
+  --surface: #10261d;
+  --text: #dff5ea;
+  --muted: #8fb3a1;
+  --faint: #5f8272;
+  --line: #1b3a2c;
+  --accent: #3fe0a0;
+  --accent-soft: rgba(63, 224, 160, 0.16);
+  --panel: #0a1a14;
+  --device: #030605;
+  --device-bar: #1b3a2c;
+  --device-edge: #1b3a2c;
 
-  --crust: #120a12;
-  --border: #563040;
-  --neon: #f43888;
-  --hot: #ff4f9a;
-  --deep: #bf0f50;
-  --violet: #c49bff;
-  --mint: #b4e7c7;
+  --crust: #030605;
+  --border: #1b3a2c;
+  --neon: #3fe0a0;
+  --hot: #7dffc4;
+  --deep: #0e7a50;
+  --violet: #7dffc4;
+  --mint: #3fe0a0;
 
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: var(--font-mono);
@@ -191,7 +191,7 @@ ul {
   border-color: var(--neon);
   color: var(--crust);
   font-weight: 700;
-  box-shadow: 0 0 22px rgba(244, 56, 136, 0.3);
+  box-shadow: 0 0 22px rgba(63, 224, 160, 0.3);
 }
 .button:hover {
   color: var(--accent);
@@ -235,11 +235,11 @@ ul {
   }
 }
 
-/* Brand backdrop: soft plum glows and the diagonal reflection stripes of the logo. */
+/* Brand backdrop: soft green glows and the diagonal reflection stripes of the logo. */
 body {
   background:
-    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(122, 31, 85, 0.35), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(59, 31, 99, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(63, 224, 160, 0.13), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(14, 122, 80, 0.32), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   font-size: 0.98rem;

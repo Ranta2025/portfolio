@@ -601,8 +601,8 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
     border-radius: 50%;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: radial-gradient(circle at 50% 38%, #3a1838, var(--bg) 62%, var(--crust));
-    box-shadow: 0 0 0 10px rgba(244, 56, 136, 0.05), 0 0 60px rgba(244, 56, 136, 0.18);
+    background: radial-gradient(circle at 50% 38%, #0b3a28, var(--bg) 62%, var(--crust));
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--neon) 5%, transparent), 0 0 60px color-mix(in srgb, var(--neon) 18%, transparent);
   }
   .portrait img {
     width: 100%;
@@ -612,7 +612,7 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
     display: inline-block;
     margin: 0.25rem 0 0.5rem;
     padding: 0.1rem 0.7rem;
-    border: 1px solid rgba(244, 56, 136, 0.45);
+    border: 1px solid color-mix(in srgb, var(--neon) 45%, transparent);
     border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -654,7 +654,7 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
   .hero-title em {
     font-style: normal;
     color: var(--neon);
-    text-shadow: 0 0 22px rgba(244, 56, 136, 0.45);
+    text-shadow: 0 0 22px color-mix(in srgb, var(--neon) 45%, transparent);
   }
   .prompt {
     font-size: 0.9rem;
@@ -681,7 +681,7 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
     position: absolute;
     inset: 0 -50vw;
     z-index: -1;
-    background: repeating-linear-gradient(118deg, transparent 0 26px, rgba(246, 239, 243, 0.035) 26px 27px);
+    background: repeating-linear-gradient(118deg, transparent 0 26px, color-mix(in srgb, var(--text) 3.5%, transparent) 26px 27px);
     mask: linear-gradient(90deg, transparent 35%, #000 75%, transparent);
   }
   .feature {
@@ -692,8 +692,8 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .feature:hover {
-    border-color: rgba(244, 56, 136, 0.5);
-    box-shadow: 0 0 0 1px rgba(244, 56, 136, 0.2), 0 18px 40px rgba(0, 0, 0, 0.35);
+    border-color: color-mix(in srgb, var(--neon) 50%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--neon) 20%, transparent), 0 18px 40px rgba(0, 0, 0, 0.45);
   }
   .feature-visual {
     background: var(--crust);
@@ -702,8 +702,8 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
   .feature-art {
     min-height: 16rem;
     background:
-      radial-gradient(ellipse at 70% 20%, rgba(244, 56, 136, 0.18), transparent 60%),
-      repeating-linear-gradient(118deg, var(--crust) 0 18px, #1a0e17 18px 19px);
+      radial-gradient(ellipse at 70% 20%, color-mix(in srgb, var(--neon) 16%, transparent), transparent 60%),
+      repeating-linear-gradient(118deg, var(--crust) 0 18px, #0a1a14 18px 19px);
   }
   .art-window {
     display: grid;
@@ -712,8 +712,8 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
     padding: 1rem 1.2rem 1.3rem;
     border: 1px solid var(--border);
     border-radius: 12px;
-    background: rgba(18, 10, 18, 0.85);
-    box-shadow: 0 0 40px rgba(244, 56, 136, 0.12);
+    background: color-mix(in srgb, var(--crust) 85%, transparent);
+    box-shadow: 0 0 40px color-mix(in srgb, var(--neon) 12%, transparent);
   }
   .art-dots {
     width: 2.6rem;
@@ -748,6 +748,6 @@ const work = caseStudies.filter((study) => study.featured).map((study) => ({ stu
     padding: 1.1rem 1.2rem;
   }
   .side-list > li:hover {
-    border-color: rgba(196, 155, 255, 0.45);
+    border-color: color-mix(in srgb, var(--violet) 45%, transparent);
   }
 </style>
