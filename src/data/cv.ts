@@ -87,8 +87,26 @@ export const cv: Record<Lang, CvContent> = {
     ],
     projects: [
       {
+        title: "Salon SaaS — multi-tenant platform for salons",
+        period: "Nov 2026 – present",
+        stack: "Go, React, PostgreSQL 16, PWA, WebSockets, Docker",
+        repo: repo("salon-saas"),
+        bullets: [
+          "Feature-organized hexagonal Go backend; tenant isolation on salon_id (403/404 without leaking existence) and no double bookings enforced by Postgres EXCLUDE constraints; live public demo.",
+        ],
+      },
+      {
+        title: "MiPyme OS — management system for Cuban small businesses",
+        period: "Nov 2026 – present",
+        stack: "NestJS, React 19, PostgreSQL 18, Docker Compose",
+        repo: repo("mipyme-os"),
+        bullets: [
+          "Modular hexagonal monolith with self-testing architecture rules (dependency-cruiser), shared API contracts and a one-command Compose stack; phase 1: catalog and kardex.",
+        ],
+      },
+      {
         title: "ChatApp — real-time messaging platform",
-        period: "Jan 2026 – present",
+        period: "Jan 2026 – Oct 2026",
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
         repo: repo("chatapp"),
         bullets: [
@@ -166,8 +184,26 @@ export const cv: Record<Lang, CvContent> = {
     ],
     projects: [
       {
+        title: "Salón SaaS — plataforma multi-tenant para salones",
+        period: "nov 2026 – actualidad",
+        stack: "Go, React, PostgreSQL 16, PWA, WebSockets, Docker",
+        repo: repo("salon-saas"),
+        bullets: [
+          "Backend en Go hexagonal por funcionalidad; aislamiento por salon_id (403/404 sin filtrar existencia) y sin reservas dobles gracias a restricciones EXCLUDE de Postgres; demo pública en vivo.",
+        ],
+      },
+      {
+        title: "MiPyme OS — gestión integral para MiPyMEs cubanas",
+        period: "nov 2026 – actualidad",
+        stack: "NestJS, React 19, PostgreSQL 18, Docker Compose",
+        repo: repo("mipyme-os"),
+        bullets: [
+          "Monolito modular hexagonal con reglas de arquitectura que se autoverifican (dependency-cruiser), contratos de API compartidos y todo el sistema en un comando con Compose; fase 1: catálogo y kardex.",
+        ],
+      },
+      {
         title: "ChatApp — plataforma de mensajería en tiempo real",
-        period: "ene. 2026 – actualidad",
+        period: "ene. 2026 – oct. 2026",
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
         repo: repo("chatapp"),
         bullets: [
