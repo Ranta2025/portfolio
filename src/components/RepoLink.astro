@@ -1,21 +1,24 @@
 ---
 import type { Repo } from "../data/projects";
+import { ui, type Lang } from "../i18n/ui";
 
 interface Props {
   repo: Repo;
+  lang?: Lang;
 }
 
-const { repo } = Astro.props;
+const { repo, lang = "en" } = Astro.props;
+const t = ui[lang].repo;
 ---
 
 {
   "url" in repo ? (
     <a class="repo" href={repo.url} rel="noopener noreferrer" target="_blank">
-      Source on GitHub
+      {t.source}
     </a>
   ) : (
-    <span class="badge" title="Private repository. A walkthrough or code sample is available on request.">
-      Private repo · on request
+    <span class="badge" title={t.privateTitle}>
+      {t.private}
     </span>
   )
 }

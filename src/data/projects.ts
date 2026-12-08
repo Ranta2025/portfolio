@@ -1,3 +1,5 @@
+import { buildingEs, caseStudiesEs, sideProjectsEs } from "./projects.es";
+
 export interface Decision {
   choice: string;
   why: string;
@@ -36,6 +38,8 @@ export interface CaseStudy {
   decisions: Decision[];
   built: string[];
   note?: string;
+  /** Shown as a card in "Selected work" on the home page. */
+  featured?: boolean;
 }
 
 export interface SideProject {
@@ -44,6 +48,16 @@ export interface SideProject {
   stack: string[];
   repo: Repo;
   status?: string;
+  live?: string;
+  /** Case-study page for this project, when it has one. */
+  slug?: string;
+}
+
+export interface Building {
+  repo: string;
+  branch: string;
+  title: string;
+  note: string;
 }
 
 const gh = (repo: string): Repo => ({ url: `https://github.com/Ranta2025/${repo}` });
@@ -51,12 +65,113 @@ const privateRepo: Repo = { private: true };
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "salon-saas",
+    featured: true,
+    title: "Salon SaaS — multi-tenant platform for salons",
+    summary:
+      "A multi-tenant SaaS where every salon gets an isolated space: bookings, clients, services, point of sale and cash closing, realtime notifications and an offline-first PWA for the front desk.",
+    period: "Nov 2026 — present",
+    status: "In development · live demo",
+    kind: "SaaS · Backend · Multi-tenant",
+    stack: ["Go", "React", "PostgreSQL 16", "PWA", "WebSockets", "Docker", "Cloudflare Pages", "Render"],
+    repo: gh("salon-saas"),
+    live: "https://salon-saas-5p9.pages.dev",
+    shots: [],
+    metrics: [
+      { value: "1", label: "Go package per feature, hexagonal inside" },
+      { value: "409", label: "not two rows: overlaps blocked by the database" },
+      { value: "¢", label: "money stored as integer cents, never floats" },
+      { value: "MIT", label: "open source with a public demo" },
+    ],
+    context:
+      "A product to show real engineering decisions instead of a toy CRUD: multi-tenancy, concurrency, offline use and ports and adapters, with a public demo seeded with a full salon.",
+    constraints: [
+      "Every row belongs to a salon; another salon's data must be invisible, not just forbidden.",
+      "Two clients booking the same slot at the same time must never both succeed.",
+      "The front desk keeps working when the connection drops.",
+      "Free hosting: the API sleeps after 15 minutes and SMTP ports are blocked.",
+    ],
+    decisions: [
+      {
+        choice: "Code organized by feature, hexagonal inside each one",
+        why: "domain, ports and kernel know nothing about HTTP or SQL; cmd/api is the only composition root that wires concrete adapters.",
+      },
+      {
+        choice: "Tenant isolation on salon_id",
+        why: "Without membership the API answers 403, and a resource from another salon answers 404 so its existence does not leak.",
+      },
+      {
+        choice: "No double bookings enforced by Postgres (EXCLUDE USING gist)",
+        why: "A check before inserting is not enough under concurrency; the database turns the second request into a 409.",
+      },
+      {
+        choice: "Photos outside the database behind ports.PhotoStorage",
+        why: "A local volume today, the same interface S3 or MinIO would implement tomorrow.",
+      },
+    ],
+    built: [
+      "Public landing where clients book, with the booking appearing live in the salon's agenda.",
+      "Owner panel: agenda, clients with photos, services, team, schedules, products and packages.",
+      "Point of sale and cash closing (in progress on the current milestone).",
+      "Documented free deployment, traps included.",
+    ],
+  },
+  {
+    slug: "mipyme-os",
+    featured: true,
+    title: "MiPyme OS — management system for Cuban small businesses",
+    summary:
+      "One system to run a Cuban MiPyME: inventory with kardex, a point of sale that keeps selling offline, purchasing, multi-currency treasury, payroll, assets, accounting and tax compliance.",
+    period: "Nov 2026 — present",
+    status: "In development · phase 1",
+    kind: "Business software · Backend · Monorepo",
+    stack: ["NestJS", "TypeScript", "React 19", "Vite", "Tailwind CSS 4", "PostgreSQL 18", "Drizzle", "Docker Compose"],
+    repo: gh("mipyme-os"),
+    shots: [],
+    metrics: [
+      { value: "210+", label: "commits in reviewable units" },
+      { value: "3", label: "layers with enforced import rules" },
+      { value: "1", label: "command to run the whole stack" },
+    ],
+    context:
+      "Private businesses in Cuba juggle several currencies, strict reporting and unreliable internet. The project starts from research on Cuban registration and tax obligations and turns it into a modular product.",
+    constraints: [
+      "The point of sale must keep selling without internet.",
+      "Several currencies coexist in the same cash register.",
+      "Modules must grow without turning into a tangle of imports.",
+    ],
+    decisions: [
+      {
+        choice: "Modular hexagonal monolith organized by feature",
+        why: "One deployable, but each feature only exposes its index.ts; domain and application never import NestJS, HTTP or the ORM.",
+      },
+      {
+        choice: "Architecture rules that test themselves",
+        why: "dependency-cruiser checks the boundaries, and a second check writes one broken fixture per rule to prove each rule really rejects its violation.",
+      },
+      {
+        choice: "Shared contracts package between API and web",
+        why: "The API types are written once and the panel cannot drift from them.",
+      },
+      {
+        choice: "Migrations as a separate Compose step",
+        why: "The API waits for migrate to finish successfully, so it never serves against an unmigrated schema.",
+      },
+    ],
+    built: [
+      "Research document on Cuban registries and obligations, and the module plan.",
+      "Foundation: Docker Compose stack with database, API, panel and backups, health probes on every service.",
+      "Phase 1 in progress: product catalog and kardex.",
+    ],
+  },
+  {
     slug: "chatapp",
+    featured: true,
     title: "ChatApp — real-time messaging",
     summary:
       "A complete real-time messaging platform: Go backend, React 19 PWA that keeps working offline, seven Docker services.",
-    period: "Jan 2026 — present",
-    status: "Active development",
+    period: "Jan 2026 — Oct 2026",
+    status: "Shipped · paused since Oct 2026",
     kind: "Full stack · Real-time · PWA",
     stack: ["Go", "Gin", "React 19", "PostgreSQL 16", "Redis", "MinIO", "WebSockets", "Playwright", "Docker", "Nginx"],
     repo: gh("chatapp"),
@@ -119,7 +234,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Offline-first mobile app that runs a beauty salon's income, expenses, clients and appointments on the phone, with no backend.",
     period: "Sep 2026",
-    status: "Feature-complete",
+    status: "Shipped · now gaining a client app and API",
     kind: "Client work · Mobile · Offline-first",
     stack: ["Flutter", "Dart", "sqflite", "Provider", "fl_chart", "PDF/CSV export"],
     repo: gh("gestion-salon"),
@@ -220,6 +335,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ortosim",
+    featured: true,
     title: "OrtoSim CUBA: Shoulder",
     summary:
       "Offline serious game that teaches shoulder orthopedics on low-end Android phones, built entirely with open-source tools.",
@@ -228,11 +344,7 @@ export const caseStudies: CaseStudy[] = [
     kind: "Thesis · Mobile · Game engine",
     stack: ["Godot 4", "GDScript", "GUT", "PocketBase", "Caddy", "JSON Schema", "Blender", "Docker"],
     repo: privateRepo,
-    shots: [
-      { file: "ortosim-menu.png", alt: "OrtoSim main menu: the virtual consultation room", frame: "landscape" },
-      { file: "ortosim-anatomy.png", alt: "3D shoulder anatomy library with toggleable layers", frame: "landscape" },
-      { file: "ortosim-case.png", alt: "A clinical case step in progress", frame: "landscape" },
-    ],
+    shots: [],
     metrics: [
       { value: "150", label: "test files (GUT)" },
       { value: "< 60 MB", label: "APK budget" },
@@ -286,6 +398,47 @@ export const caseStudies: CaseStudy[] = [
 
 export const sideProjects: SideProject[] = [
   {
+    title: "Salon Manager",
+    summary: "Offline Flutter app for a hair salon: income and expenses, clients, appointments with reminders and reports. Now gaining a client app and an API.",
+    stack: ["Flutter", "Dart", "sqflite"],
+    repo: gh("gestion-salon"),
+    status: "Evolving · client app + API",
+    slug: "salon-manager",
+  },
+  {
+    title: "Salary Fund Distribution",
+    summary: "Desktop app that distributes a salary fund under Acuerdo 10199/2025, with exact cent rounding and a packaged, self-testing build.",
+    stack: ["Python", "tkinter", "pytest"],
+    repo: gh("fondo-salario-acuerdo-10199"),
+    slug: "salary-fund",
+  },
+  {
+    title: "AC Estudio",
+    summary: "Interactive Computer Architecture study site with its own 8086 assembler simulator and a DDR memory lab.",
+    stack: ["JavaScript", "HTML", "CSS"],
+    repo: gh("ac-estudio"),
+  },
+  {
+    title: "Lenier Impresiones",
+    summary: "Website for a print shop, built and delivered for a real client and hosted on Vercel.",
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    repo: gh("Lenier-impresiones"),
+    status: "Client work",
+  },
+  {
+    title: "Matemática III",
+    summary: "Exam-prep site: step-by-step theory, worked examples and 185 auto-checked exercises.",
+    stack: ["JavaScript", "MathJax"],
+    repo: gh("matematica-iii-suficiencia"),
+  },
+  {
+    title: "Powerball Oracle",
+    summary: "Lottery trend analyzer that asks free LLM models to justify each pick. Patterns, not promises.",
+    stack: ["JavaScript", "OpenRouter"],
+    repo: gh("powerball-oracle"),
+    live: "https://ranta2025.github.io/powerball-oracle/",
+  },
+  {
     title: "XILEF licensing",
     summary:
       "Offline license system for a commercial product I'm building. Ed25519-signed licenses bound to the customer's machine, monotonic sequence numbers for renewal and revocation, and every artifact self-verified before it is written.",
@@ -294,3 +447,40 @@ export const sideProjects: SideProject[] = [
     status: "Product in development",
   },
 ];
+
+/** What is moving on my branches right now (update when a branch merges). */
+export const building: Building[] = [
+  { repo: "salon-saas", branch: "feat/m9-caja", title: "Cash register and closing (milestone 9)", note: "Go · React" },
+  { repo: "mipyme-os", branch: "feat/phase-1-catalog", title: "Product catalog and kardex", note: "NestJS · React" },
+  { repo: "gestion-salon", branch: "feat/cliente-movil-api", title: "Client app and API sync", note: "Flutter" },
+];
+
+/** Projects in the requested language; Spanish falls back to English for anything untranslated. */
+export function localizedProjects(lang: "en" | "es") {
+  if (lang === "en") return { caseStudies, sideProjects, building };
+  return {
+    caseStudies: caseStudies.map((study): CaseStudy => {
+      const es = caseStudiesEs[study.slug];
+      if (!es) return study;
+      return {
+        ...study,
+        title: es.title,
+        summary: es.summary,
+        period: es.period,
+        status: es.status,
+        kind: es.kind,
+        metrics: study.metrics.map((m, i) => ({ ...m, label: es.metricLabels[i] ?? m.label })),
+        context: es.context,
+        constraints: es.constraints,
+        decisions: es.decisions,
+        built: es.built,
+        note: es.note ?? study.note,
+      };
+    }),
+    sideProjects: sideProjects.map((p): SideProject => {
+      const es = sideProjectsEs[p.title];
+      return es ? { ...p, title: es.title ?? p.title, summary: es.summary, status: es.status ?? p.status } : p;
+    }),
+    building: building.map((b): Building => ({ ...b, title: buildingEs[b.repo] ?? b.title })),
+  };
+}

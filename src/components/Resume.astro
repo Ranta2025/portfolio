@@ -19,7 +19,11 @@ const entryGroups = [
 ];
 ---
 
-<Base title="CV" description={`${profile.name} — ${c.role}`} bare>
+<Base title="CV" description={`${profile.name} — ${c.role}`} bare lang={lang}>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+  />
   <div class="toolbar">
     <a href="/">← {siteHost}</a>
     <a href={otherHref}>{c.labels.otherLang}</a>
@@ -130,13 +134,17 @@ const entryGroups = [
   }
 
   .sheet {
+    /* The printed CV keeps a proportional typeface so it fits on one A4 page. */
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Newsreader", Georgia, serif;
+    font-family: var(--font-sans);
     width: min(210mm, 100% - 2rem);
     margin: 0 auto 2rem;
-    padding: clamp(1.25rem, 5vw, 14mm) clamp(1.25rem, 5vw, 15mm);
+    padding: clamp(1.25rem, 5vw, 10mm) clamp(1.25rem, 5vw, 14mm);
     background: #fff;
     color: #17171a;
-    font-size: 9.2pt;
-    line-height: 1.38;
+    font-size: 8.9pt;
+    line-height: 1.33;
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.06);
   }
   .sheet a {
@@ -152,7 +160,7 @@ const entryGroups = [
   .cv-role {
     margin-top: 1mm;
     font-size: 11pt;
-    color: #0f6b4f;
+    color: #bf0f50;
     font-weight: 500;
   }
   .cv-contact {
@@ -224,7 +232,7 @@ const entryGroups = [
   }
   .cv-client {
     font-weight: 500;
-    color: #0f6b4f;
+    color: #bf0f50;
   }
   .cv-ai {
     padding-left: 4mm;

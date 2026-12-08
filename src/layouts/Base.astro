@@ -2,14 +2,19 @@
 import "../styles/global.css";
 import { site } from "../data/site";
 import { profile } from "../data/profile";
+import { localePath, ui, type Lang } from "../i18n/ui";
 
 interface Props {
   title?: string;
   description?: string;
   bare?: boolean;
+  lang?: Lang;
 }
 
-const { title, description = site.description, bare = false } = Astro.props;
+const { title, description = site.description, bare = false, lang = "en" } = Astro.props;
+const t = ui[lang];
+const path = Astro.url.pathname;
+const alt = { en: localePath("en", path), es: localePath("es", path) };
 const pageTitle = title ? `${title} — ${profile.shortName}` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 
@@ -24,17 +29,19 @@ const person = {
   homeLocation: profile.location.current,
 };
 
+const home = localePath(lang, "/");
 const nav = [
-  { href: "/#work", label: "Work" },
-  { href: "/#ai", label: "AI" },
-  { href: "/#about", label: "About" },
-  { href: "/cv/", label: "CV" },
-  { href: "/#contact", label: "Contact" },
+  { href: `${home}#work`, label: t.nav.work },
+  { href: `${home}#building`, label: t.nav.building },
+  { href: `${home}#ai`, label: t.nav.ai },
+  { href: `${home}#about`, label: t.nav.about },
+  { href: lang === "es" ? "/cv/es/" : "/cv/", label: t.nav.cv },
+  { href: `${home}#contact`, label: t.nav.contact },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,21 +49,23 @@ const nav = [
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(alt.en, site.url).href} />
+    <link rel="alternate" hreflang="es" href={new URL(alt.es, site.url).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1d1118" />
+    <meta property="og:image" content={new URL("/brand/og-rantadev.png", site.url).href} />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap"
     />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
@@ -67,10 +76,10 @@ const nav = [
         <slot />
       ) : (
         <>
-          <a class="skip-link" href="#main">Skip to content</a>
+          <a class="skip-link" href="#main">{t.skip}</a>
           <header class="site-header">
             <div class="container bar">
-              <a class="brand" href="/">{profile.shortName}</a>
+              <a class="brand" href={home} aria-label={`${profile.shortName} home`}><img src="/brand/logo-icono.svg" alt="" width="34" height="34" />Ranta<span>Dev</span></a>
               <nav aria-label="Primary">
                 <ul>
                   {nav.map((item) => (
@@ -80,6 +89,10 @@ const nav = [
                   ))}
                 </ul>
               </nav>
+              <div class="lang" aria-label="Language">
+                <a href={alt.en} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+                <a href={alt.es} lang="es" aria-current={lang === "es" ? "true" : undefined}>ES</a>
+              </div>
             </div>
           </header>
           <main id="main">
@@ -88,7 +101,7 @@ const nav = [
           <footer class="site-footer">
             <div class="container bar">
               <span class="muted">© {new Date().getFullYear()} {profile.name}</span>
-              <span class="mono muted">Built with Astro · no trackers</span>
+              <span class="mono muted"><img class="foot-logo" src="/brand/logo-icono.svg" alt="" width="22" height="22" />{t.footer}</span>
             </div>
           </footer>
         </>
@@ -102,9 +115,9 @@ const nav = [
     position: sticky;
     top: 0;
     z-index: 5;
-    background: color-mix(in oklab, var(--bg) 88%, transparent);
+    background: rgba(18, 10, 18, 0.86);
     backdrop-filter: saturate(1.4) blur(8px);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(244, 56, 136, 0.25);
   }
   .bar {
     display: flex;
@@ -114,9 +127,20 @@ const nav = [
     min-height: 3.5rem;
   }
   .brand {
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 1.05rem;
     text-decoration: none;
     letter-spacing: -0.01em;
+  }
+  .brand img {
+    filter: drop-shadow(0 0 6px rgba(244, 56, 136, 0.45));
+  }
+  .brand span {
+    color: var(--neon);
+    font-weight: 400;
   }
   nav ul {
     display: flex;
@@ -131,6 +155,23 @@ const nav = [
   nav a:hover {
     color: var(--text);
   }
+  .lang {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .lang a {
+    padding: 0.2rem 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .lang a[aria-current] {
+    background: var(--surface);
+    color: var(--text);
+  }
   .site-footer {
     border-top: 1px solid var(--line);
     padding-block: 1.5rem;
@@ -138,5 +179,10 @@ const nav = [
   }
   .site-footer .bar {
     flex-wrap: wrap;
+  }
+  .foot-logo {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
   }
 </style>
