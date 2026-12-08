@@ -16,6 +16,8 @@ export const ui = {
     availability: "Open to remote and on-site roles",
     euAuth: "EU work authorization",
     headline: "Full-stack engineer shipping real products with AI agents in the loop.",
+    headlineParts: ["Full-stack engineer shipping ", "real products", " with AI agents in the loop."],
+    prompt: "whoami → fullstack · web · mobile",
     intro:
       "Go, NestJS and TypeScript backends, React web apps, Flutter mobile apps and desktop tools, delivered end to end for real clients. I work AI-native: coding agents implement from my specs, and every change passes tests and my own review before it lands.",
     role: "Full-Stack Software Engineer",
@@ -90,6 +92,8 @@ export const ui = {
     availability: "Disponible para trabajo remoto y presencial",
     euAuth: "Permiso de trabajo en la UE",
     headline: "Ingeniero full-stack que lanza productos reales con agentes de IA en el proceso.",
+    headlineParts: ["Ingeniero full-stack que lanza ", "productos reales", " con agentes de IA en el proceso."],
+    prompt: "whoami → fullstack · web · móvil",
     intro:
       "Backends en Go, NestJS y TypeScript, apps web en React, apps móviles en Flutter y herramientas de escritorio, entregadas de punta a punta para clientes reales. Trabajo de forma nativa con IA: los agentes implementan a partir de mis especificaciones y cada cambio pasa por tests y por mi revisión antes de entrar.",
     role: "Ingeniero de Software Full-Stack",
