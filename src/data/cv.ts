@@ -83,7 +83,6 @@ export const cv: Record<Lang, CvContent> = {
     ai: [
       "Agent-driven workflow: requirements become numbered specs; coding agents (Claude Code, opencode) implement them in reviewable units; every change passes tests, multi-lens AI review and my own diff review.",
       "Built agent-bridge (github.com/Ranta2025/agent-bridge, MIT): links Claude Code to gentle-shell agents (orchestrated by gentle-ai) and tracks tasks to completion — state machine with delivery confirmation and retries, policy-driven auto-approver that never allows push, force or secret paths, RAM guard, 197 tests.",
-      "Extended the tools: a Claude Code side-panel mod, an opencode background-agents plugin, and custom skills such as one that makes the agent challenge a design with evidence before building.",
     ],
     projects: [
       {
@@ -111,7 +110,6 @@ export const cv: Record<Lang, CvContent> = {
         repo: repo("chatapp"),
         bullets: [
           "Designed a 7-service platform: 1:1 and group chat, receipts, presence, media, voice notes, video calls and Web Push; group permissions enforced server-side.",
-          "Hardened auth (15-min JWTs in HttpOnly cookies, rotated refresh tokens, lockout, rate limits); PWA offline outbox delivers queued messages in order; 276 test files plus Playwright e2e in CI.",
         ],
       },
       {
@@ -120,7 +118,6 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Godot 4, GDScript, GUT, PocketBase, Caddy, JSON Schema, Docker",
         bullets: [
           "Serious game for 2 GB RAM Android phones under hard budgets (< 60 MB APK, 30 FPS, < 100 draw calls); hexagonal domain behind five ports, 150 GUT test files.",
-          "Data-driven case engine (JSON Schema, 12 step kinds) shipped as signed content packs with a SHA-256 manifest; offline event queue synced via PocketBase.",
         ],
       },
     ],
@@ -180,7 +177,6 @@ export const cv: Record<Lang, CvContent> = {
     ai: [
       "Flujo dirigido por agentes: requisitos en especificaciones numeradas; agentes de código (Claude Code, opencode) las implementan por unidades revisables; cada cambio pasa pruebas, revisión por IA y mi revisión del diff.",
       "Construí agent-bridge (github.com/Ranta2025/agent-bridge, MIT): conecta Claude Code con los agentes de gentle-shell (orquestados en el entorno de gentle-ai) y sigue las tareas delegadas hasta el final — máquina de estados con confirmación de entrega y reintentos, autoaprobador por políticas que nunca permite push, force ni rutas de secretos, límite de RAM, 197 pruebas.",
-      "Extendí las herramientas: un mod de panel lateral para Claude Code, un plugin de agentes en segundo plano para opencode y skills propias, como una que obliga al agente a cuestionar el diseño con evidencia.",
     ],
     projects: [
       {
@@ -208,7 +204,6 @@ export const cv: Record<Lang, CvContent> = {
         repo: repo("chatapp"),
         bullets: [
           "Plataforma de 7 servicios: chat 1:1 y grupal, confirmaciones, presencia, multimedia, notas de voz, videollamadas y Web Push; permisos de grupo validados en el servidor.",
-          "Autenticación reforzada (JWT de 15 min en cookies HttpOnly, refresh tokens rotados, bloqueo, límites por IP); cola offline en la PWA que entrega en orden; 276 archivos de pruebas y e2e con Playwright en CI.",
         ],
       },
       {
@@ -217,7 +212,6 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Godot 4, GDScript, GUT, PocketBase, Caddy, JSON Schema, Docker",
         bullets: [
           "Juego serio para Android de 2 GB de RAM con presupuestos estrictos (APK < 60 MB, 30 FPS, < 100 draw calls); dominio hexagonal detrás de cinco puertos, 150 archivos de pruebas GUT.",
-          "Motor de casos guiado por datos (JSON Schema, 12 tipos de paso) en paquetes firmados con manifiesto SHA-256; cola de eventos offline sincronizada con PocketBase.",
         ],
       },
     ],
