@@ -2,14 +2,19 @@
 import "../styles/global.css";
 import { site } from "../data/site";
 import { profile } from "../data/profile";
+import { localePath, ui, type Lang } from "../i18n/ui";
 
 interface Props {
   title?: string;
   description?: string;
   bare?: boolean;
+  lang?: Lang;
 }
 
-const { title, description = site.description, bare = false } = Astro.props;
+const { title, description = site.description, bare = false, lang = "en" } = Astro.props;
+const t = ui[lang];
+const path = Astro.url.pathname;
+const alt = { en: localePath("en", path), es: localePath("es", path) };
 const pageTitle = title ? `${title} — ${profile.shortName}` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 
@@ -24,18 +29,19 @@ const person = {
   homeLocation: profile.location.current,
 };
 
+const home = localePath(lang, "/");
 const nav = [
-  { href: "/#work", label: "Work" },
-  { href: "/#building", label: "Building" },
-  { href: "/#ai", label: "AI" },
-  { href: "/#about", label: "About" },
-  { href: "/cv/", label: "CV" },
-  { href: "/#contact", label: "Contact" },
+  { href: `${home}#work`, label: t.nav.work },
+  { href: `${home}#building`, label: t.nav.building },
+  { href: `${home}#ai`, label: t.nav.ai },
+  { href: `${home}#about`, label: t.nav.about },
+  { href: lang === "es" ? "/cv/es/" : "/cv/", label: t.nav.cv },
+  { href: `${home}#contact`, label: t.nav.contact },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,6 +49,8 @@ const nav = [
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(alt.en, site.url).href} />
+    <link rel="alternate" hreflang="es" href={new URL(alt.es, site.url).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1d1118" />
     <meta property="og:image" content={new URL("/brand/og-rantadev.png", site.url).href} />
@@ -68,10 +76,10 @@ const nav = [
         <slot />
       ) : (
         <>
-          <a class="skip-link" href="#main">Skip to content</a>
+          <a class="skip-link" href="#main">{t.skip}</a>
           <header class="site-header">
             <div class="container bar">
-              <a class="brand" href="/" aria-label={`${profile.shortName} home`}><img src="/brand/logo-icono.svg" alt="" width="34" height="34" />Ranta<span>Dev</span></a>
+              <a class="brand" href={home} aria-label={`${profile.shortName} home`}><img src="/brand/logo-icono.svg" alt="" width="34" height="34" />Ranta<span>Dev</span></a>
               <nav aria-label="Primary">
                 <ul>
                   {nav.map((item) => (
@@ -81,6 +89,10 @@ const nav = [
                   ))}
                 </ul>
               </nav>
+              <div class="lang" aria-label="Language">
+                <a href={alt.en} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+                <a href={alt.es} lang="es" aria-current={lang === "es" ? "true" : undefined}>ES</a>
+              </div>
             </div>
           </header>
           <main id="main">
@@ -89,7 +101,7 @@ const nav = [
           <footer class="site-footer">
             <div class="container bar">
               <span class="muted">© {new Date().getFullYear()} {profile.name}</span>
-              <span class="mono muted"><img class="foot-logo" src="/brand/logo-icono.svg" alt="" width="22" height="22" />RantaDev · Built with Astro · no trackers</span>
+              <span class="mono muted"><img class="foot-logo" src="/brand/logo-icono.svg" alt="" width="22" height="22" />{t.footer}</span>
             </div>
           </footer>
         </>
@@ -141,6 +153,23 @@ const nav = [
     color: var(--muted);
   }
   nav a:hover {
+    color: var(--text);
+  }
+  .lang {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .lang a {
+    padding: 0.2rem 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .lang a[aria-current] {
+    background: var(--surface);
     color: var(--text);
   }
   .site-footer {

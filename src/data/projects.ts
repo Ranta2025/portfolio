@@ -1,3 +1,5 @@
+import { buildingEs, caseStudiesEs, sideProjectsEs } from "./projects.es";
+
 export interface Decision {
   choice: string;
   why: string;
@@ -452,3 +454,33 @@ export const building: Building[] = [
   { repo: "mipyme-os", branch: "feat/phase-1-catalog", title: "Product catalog and kardex", note: "NestJS · React" },
   { repo: "gestion-salon", branch: "feat/cliente-movil-api", title: "Client app and API sync", note: "Flutter" },
 ];
+
+/** Projects in the requested language; Spanish falls back to English for anything untranslated. */
+export function localizedProjects(lang: "en" | "es") {
+  if (lang === "en") return { caseStudies, sideProjects, building };
+  return {
+    caseStudies: caseStudies.map((study): CaseStudy => {
+      const es = caseStudiesEs[study.slug];
+      if (!es) return study;
+      return {
+        ...study,
+        title: es.title,
+        summary: es.summary,
+        period: es.period,
+        status: es.status,
+        kind: es.kind,
+        metrics: study.metrics.map((m, i) => ({ ...m, label: es.metricLabels[i] ?? m.label })),
+        context: es.context,
+        constraints: es.constraints,
+        decisions: es.decisions,
+        built: es.built,
+        note: es.note ?? study.note,
+      };
+    }),
+    sideProjects: sideProjects.map((p): SideProject => {
+      const es = sideProjectsEs[p.title];
+      return es ? { ...p, title: es.title ?? p.title, summary: es.summary, status: es.status ?? p.status } : p;
+    }),
+    building: building.map((b): Building => ({ ...b, title: buildingEs[b.repo] ?? b.title })),
+  };
+}
