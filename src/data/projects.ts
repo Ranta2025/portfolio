@@ -429,7 +429,7 @@ export const sideProjects: SideProject[] = [
     title: "Matemática III",
     summary: "Exam-prep site: step-by-step theory, worked examples and 185 auto-checked exercises.",
     stack: ["JavaScript", "MathJax"],
-    repo: gh("matematica-iii-suficiencia"),
+    repo: privateRepo,
   },
   {
     title: "Powerball Oracle",
