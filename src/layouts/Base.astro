@@ -132,10 +132,12 @@ const nav = [
     font-weight: 700;
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   /* The mark is drawn for dark backgrounds, so it keeps its own dark tile. */
   .brand-mark {
     display: grid;
+    flex: none;
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
@@ -156,6 +158,7 @@ const nav = [
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    white-space: nowrap;
     text-decoration: none;
     color: var(--muted);
   }
@@ -198,9 +201,6 @@ const nav = [
     }
     .site-header nav::-webkit-scrollbar {
       display: none;
-    }
-    nav a {
-      white-space: nowrap;
     }
   }
   .site-footer {

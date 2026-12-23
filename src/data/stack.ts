@@ -1,25 +1,25 @@
 export interface StackGroup {
-  area: string;
+  area: { en: string; es: string };
   items: string[];
 }
 
 // Only technologies with public evidence in the repositories linked from this site.
 export const stack: StackGroup[] = [
-  { area: "Languages", items: ["Go", "TypeScript", "Python", "Dart", "GDScript", "Java"] },
+  { area: { en: "Languages", es: "Lenguajes" }, items: ["Go", "TypeScript", "Python", "Dart", "GDScript", "Java"] },
   {
-    area: "Backend & data",
+    area: { en: "Backend & data", es: "Backend y datos" },
     items: ["Gin", "REST", "WebSockets", "PostgreSQL", "Redis", "SQLite", "PocketBase", "MinIO (S3)"],
   },
   {
-    area: "Clients",
+    area: { en: "Web, mobile & desktop", es: "Web, móvil y escritorio" },
     items: ["React 19", "PWA (service workers, IndexedDB, Web Push)", "Flutter", "Godot 4", "tkinter"],
   },
   {
-    area: "AI tooling",
+    area: { en: "AI tooling", es: "Herramientas de IA" },
     items: ["Claude Code", "opencode", "MCP servers", "Agent skills, hooks & plugins", "Spec-driven development", "AI code review"],
   },
   {
-    area: "Quality & delivery",
+    area: { en: "Quality & delivery", es: "Calidad y entrega" },
     items: ["go test", "Playwright", "pytest", "GUT", "GitHub Actions", "Docker Compose", "Nginx", "Caddy"],
   },
 ];
