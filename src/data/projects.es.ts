@@ -68,7 +68,7 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
   },
   chatapp: {
     title: "ChatApp — mensajería en tiempo real",
-    shotAlts: ["ChatApp en el escritorio: lista de chats y una conversación abierta", "ChatApp en el escritorio: chat de grupo", "ChatApp instalada en un teléfono"],
+    shotAlts: ["ChatApp en el escritorio: lista de chats y una conversación abierta", "ChatApp en el escritorio: la misma conversación en el tema claro", "ChatApp instalada en un teléfono"],
     summary:
       "Una plataforma completa de mensajería en tiempo real: backend en Go, PWA en React 19 que sigue funcionando offline, siete servicios en Docker.",
     period: "Ene 2026 — Oct 2026",

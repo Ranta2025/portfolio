@@ -136,7 +136,7 @@ export const caseStudies: CaseStudy[] = [
     repo: gh("chatapp"),
     shots: [
       { file: "chatapp-desktop-chat.png", alt: "ChatApp desktop: conversation list and an open 1:1 chat", frame: "browser" },
-      { file: "chatapp-desktop-group.png", alt: "ChatApp desktop: group chat with roles", frame: "browser" },
+      { file: "chatapp-desktop-light.png", alt: "ChatApp desktop: the same conversation in the light theme", frame: "browser" },
       { file: "chatapp-mobile.png", alt: "ChatApp installed as a PWA on a phone", frame: "phone" },
     ],
     metrics: [
