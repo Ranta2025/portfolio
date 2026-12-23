@@ -16,10 +16,10 @@ export interface Profile {
 export const profile: Profile = {
   name: "Rafael Antonio Tanda Pretel",
   shortName: "Rafael Tanda",
-  role: "Full-Stack Software Engineer",
-  headline: "Full-stack engineer shipping real products with AI agents in the loop.",
+  role: "Junior Web & Mobile Developer",
+  headline: "Junior web and mobile developer.",
   intro:
-    "Go and TypeScript backends, React web apps, Flutter mobile apps and desktop tools, delivered end to end for real clients. I work AI-native: coding agents implement from my specs, and every change passes tests and my own review before it lands.",
+    "I build web apps with React and Go and mobile apps with Flutter, and I have already delivered software to real clients. I am studying Computer Science at UCI in Havana.",
   location: { current: "Havana, Cuba", next: "La Palma, Spain" },
   workAuthorization: "Spanish citizen — authorized to work in the EU, no visa required",
   availability: "Open to remote and on-site roles",

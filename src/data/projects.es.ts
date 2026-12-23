@@ -1,5 +1,5 @@
-// Spanish copy of the project texts. Keys are slugs (case studies), titles (side projects)
-// or repo names (building). Anything missing here falls back to the English text.
+// Spanish copy of the project texts. Keys are slugs (case studies), or
+// repo names (building). Anything missing here falls back to the English text.
 import type { Decision } from "./projects";
 
 export interface CaseStudyEs {
@@ -14,11 +14,14 @@ export interface CaseStudyEs {
   decisions: Decision[];
   built: string[];
   note?: string;
+  /** Same order as `shots` in projects.ts. */
+  shotAlts?: string[];
 }
 
 export const caseStudiesEs: Record<string, CaseStudyEs> = {
   "salon-saas": {
     title: "Salón SaaS — plataforma multi-tenant para salones",
+    shotAlts: ["Página pública de un salón de prueba, donde se reserva", "Panel del dueño con el resumen del día"],
     summary:
       "Un SaaS multi-tenant donde cada salón tiene su espacio aislado: agenda de turnos, clientes, servicios, punto de venta y cierre de caja, notificaciones en tiempo real y una PWA offline-first para el mostrador.",
     period: "Nov 2026 — hoy",
@@ -63,47 +66,9 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Despliegue gratuito documentado, trampas incluidas.",
     ],
   },
-  "mipyme-os": {
-    title: "MiPyme OS — gestión integral para MiPyMEs cubanas",
-    summary:
-      "Un sistema para llevar una MiPyME cubana: inventario con kardex, un punto de venta que sigue vendiendo sin internet, compras, tesorería multimoneda, nómina, activos, contabilidad y cumplimiento fiscal.",
-    period: "Nov 2026 — hoy",
-    status: "En desarrollo · fase 1",
-    kind: "Software de gestión · Backend · Monorepo",
-    metricLabels: ["commits en unidades revisables", "capas con reglas de importación verificadas", "comando para levantar todo el sistema"],
-    context:
-      "Las empresas privadas en Cuba manejan varias monedas, reportes estrictos e internet poco fiable. El proyecto parte de una investigación sobre registros y obligaciones fiscales en Cuba y la convierte en un producto modular.",
-    constraints: [
-      "El punto de venta tiene que seguir vendiendo sin internet.",
-      "Varias monedas conviven en la misma caja.",
-      "Los módulos tienen que crecer sin volverse una maraña de imports.",
-    ],
-    decisions: [
-      {
-        choice: "Monolito modular hexagonal, ordenado por funcionalidad",
-        why: "Un solo despliegue, pero cada funcionalidad expone solo su index.ts; domain y application nunca importan NestJS, HTTP ni el ORM.",
-      },
-      {
-        choice: "Reglas de arquitectura que se prueban a sí mismas",
-        why: "dependency-cruiser revisa los límites, y un segundo chequeo escribe un caso roto por regla para probar que cada regla de verdad rechaza su violación.",
-      },
-      {
-        choice: "Paquete de contratos compartido entre API y web",
-        why: "Los tipos de la API se escriben una vez y el panel no puede desfasarse.",
-      },
-      {
-        choice: "Migraciones como paso aparte de Compose",
-        why: "La API espera a que migrate termine bien, así que nunca atiende con un esquema sin migrar.",
-      },
-    ],
-    built: [
-      "Investigación sobre registros y obligaciones en Cuba, y el plan de módulos.",
-      "Base: sistema en Docker Compose con base de datos, API, panel y respaldos, con sondas de salud en cada servicio.",
-      "Fase 1 en curso: catálogo de productos y kardex.",
-    ],
-  },
   chatapp: {
     title: "ChatApp — mensajería en tiempo real",
+    shotAlts: ["ChatApp en el escritorio: lista de chats y una conversación abierta", "ChatApp en el escritorio: la misma conversación en el tema claro", "ChatApp instalada en un teléfono"],
     summary:
       "Una plataforma completa de mensajería en tiempo real: backend en Go, PWA en React 19 que sigue funcionando offline, siete servicios en Docker.",
     period: "Ene 2026 — Oct 2026",
@@ -152,8 +117,59 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Tests unitarios y de integración en Go con build tags, y e2e con Playwright de login, grupos con multimedia, envío offline y Web Push, todo en GitHub Actions.",
     ],
   },
+  "el-impostor": {
+    title: "El Impostor",
+    summary:
+      "Un juego de palabras para Android: se juega sin internet pasando un solo teléfono, u online desde la app y el navegador, con salas, chat y voz.",
+    period: "Dic 2026",
+    status: "Publicado · versión 0.4",
+    kind: "App móvil · Juego · Online",
+    metricLabels: ["modos de juego", "jugadores por partida", "clientes en las mismas salas: app y web", "cuentas para poder jugar"],
+    context:
+      "Un juego para una mesa llena de amigos. Todos reciben la misma palabra secreta menos los impostores, y el grupo tiene que encontrarlos hablando. Tenía que funcionar sin ninguna conexión y, después, también con amigos que están en otro lugar.",
+    constraints: [
+      "La partida en persona tiene que funcionar sin internet, cuentas ni pagos.",
+      "Nadie puede ver la carta de otro, ni en el teléfono compartido ni por la red.",
+      "Las actualizaciones tienen que aguantar conexiones lentas, porque la app se distribuye como APK.",
+    ],
+    decisions: [
+      {
+        choice: "El servidor lleva la partida online",
+        why: "Las salas viven en un Durable Object de Cloudflare que reparte las cartas y cuenta los votos, así cada cliente recibe solo lo que su jugador puede ver.",
+      },
+      {
+        choice: "Las mismas reglas para la app y la web",
+        why: "Quien juega en Android y quien juega en el navegador comparten sala, así nadie tiene que instalar nada para entrar.",
+      },
+      {
+        choice: "Actualizaciones dentro de la app que se reanudan",
+        why: "La descarga sigue desde lo que ya se guardó, y el archivo se compara con su SHA-256 antes de instalarlo.",
+      },
+      { choice: "Una sola suite para todos los paquetes", why: "La app, el servidor y la web pasan las mismas revisiones en cada pull request." },
+    ],
+    built: [
+      "Ocho modos, 16 categorías, roles opcionales y límite de tiempo, con las reglas explicadas dentro de la app.",
+      "Salas online con votos secretos, chat y voz, desde la app de Android o la web.",
+      "Ocho temas y un grupo de personajes originales que cambian de cara según la partida.",
+      "Un formulario de reportes que abre un issue sin guardar ningún token en el teléfono.",
+    ],
+    shotAlts: [
+      "Ronda de pistas: a quién le toca y cuánto tiempo queda",
+      "Inicio: jugadores, modo y categorías",
+      "Votación para encontrar al impostor",
+      "Fin de la ronda con los puntos",
+      "Versión web: crear una sala o entrar con un código",
+    ],
+  },
   "salon-manager": {
     title: "Gestión de Salón",
+    shotAlts: [
+      "Inicio con el balance del mes y los gráficos",
+      "Ingresos y gastos con filtros y totales",
+      "Agenda de citas",
+      "Clientes con su historial de visitas",
+      "Reportes con filtros y exportación",
+    ],
     summary:
       "App móvil offline-first que lleva los ingresos, gastos, clientes y turnos de un salón de belleza en el teléfono, sin backend.",
     period: "Sep 2026",
@@ -187,117 +203,29 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Panel con balance por día, semana, mes y año, desglose por categoría y tendencia mensual.",
       "Clientes con historial de visitas, turnos con recordatorios locales, cierre de caja diario y metas mensuales.",
       "Reportes en PDF y CSV compatible con Excel generados en el dispositivo.",
+      "Listas por partes e índices en la base, para que años de registros abran tan rápido como el primer mes.",
     ],
-  },
-  "salary-fund": {
-    title: "Distribución del Fondo de Salario",
-    summary:
-      "App de escritorio offline que distribuye el fondo de salario no ejecutado de una unidad presupuestada según el Acuerdo 10199/2025, cuadrada al centavo.",
-    period: "Oct 2026",
-    status: "Completa",
-    kind: "Cliente real · Escritorio · Finanzas",
-    metricLabels: ["tests con pytest", "desfase por redondeo", "carpeta para instalar", "indicadores ponderados"],
-    context:
-      "El Acuerdo 10199 (Gaceta Oficial, ago 2025) permite a las unidades presupuestadas usar el fondo de salario no ejecutado como estímulo, pero no fija los criterios de distribución: cada unidad aprueba los suyos. Recursos humanos hacía las cuentas a mano.",
-    constraints: [
-      "Offline, en PCs de oficina, para usuarios no técnicos.",
-      "Los criterios cambian de una unidad a otra.",
-      "El dinero tiene que cuadrar exacto y cada número tiene que poder auditarse.",
-    ],
-    decisions: [
-      {
-        choice: "Pesos y escalas configurables en lugar de reglas fijas",
-        why: "Los valores por defecto siguen el documento de referencia (25 / 40 / 20 / 15), pero cada unidad puede ajustarlos a su reglamento.",
-      },
-      { choice: "Redondeo al centavo por mayores restos", why: "Los montos por trabajador siempre suman exactamente lo que se distribuye." },
-      {
-        choice: "Paquetes separados para dominio, persistencia, importadores, exportación e interfaz",
-        why: "El cálculo se prueba solo, sin abrir una ventana.",
-      },
-      {
-        choice: "Build de PyInstaller en una carpeta con un flag --selftest",
-        why: "Nada que instalar en la PC destino, y el ejecutable demuestra que arranca.",
-      },
-    ],
-    built: [
-      "Áreas, cargos y trabajadores, editables en la app o importados desde Excel/CSV.",
-      "Asignación por área según plazas vacantes × salario × meses no ejecutados, y luego coeficientes individuales a partir de cuatro indicadores.",
-      "Reporte en Excel con montos por área, coeficientes, prenómina y los parámetros usados, listo para imprimir.",
-    ],
-  },
-  ortosim: {
-    title: "OrtoSim CUBA: Hombro",
-    summary:
-      "Juego serio offline que enseña ortopedia del hombro en teléfonos Android de gama baja, hecho completamente con herramientas de código abierto.",
-    period: "Oct 2026 — hoy",
-    status: "Tesis de grado · prototipo en desarrollo",
-    kind: "Tesis · Móvil · Motor de juegos",
-    metricLabels: ["archivos de tests (GUT)", "presupuesto del APK", "RAM del dispositivo objetivo", "tipos de pasos de caso"],
-    context:
-      "Mi tesis de grado. Una maestría en medicina diseñó un juego para entrenar a estudiantes en el examen y diagnóstico del hombro, y yo convertí ese documento de diseño en software. Los estudiantes usan teléfonos Android de gama baja en Cuba, donde los datos son escasos y caros y las tiendas de apps no son una opción.",
-    constraints: [
-      "Android 7.0+, OpenGL ES 3.0, 2 GB de RAM, fijo a 30 FPS.",
-      "Totalmente usable offline; la red es solo para actualizaciones y sincronización opcional.",
-      "Sin Play Store: distribución por APK y un servidor de actualizaciones propio.",
-      "Las sanciones de EE. UU. bloquean herramientas como Unity en Cuba, así que solo software libre sin activación de cuenta.",
-      "Los médicos tienen que poder agregar casos nuevos sin escribir código.",
-    ],
-    decisions: [
-      { choice: "Godot 4 con el renderer Compatibility", why: "Código abierto, sin activación de cuenta, y su renderer GLES3 corre en los teléfonos objetivo." },
-      {
-        choice: "Motor de casos guiado por datos",
-        why: "Un caso clínico es un documento JSON de pasos tipados validado con JSON Schema, así que el contenido crece sin tocar código.",
-      },
-      {
-        choice: "Arquitectura hexagonal dentro de Godot",
-        why: "El dominio es GDScript puro detrás de puertos (ContentRepository, ProgressStore, EventLog, SyncGateway, Clock). Se prueba con GUT sin abrir una escena, con reloj y azar inyectados para que sea determinista.",
-      },
-      {
-        choice: "Paquetes de contenido .pck versionados con un manifiesto SHA-256",
-        why: "Las actualizaciones de contenido llegan sin reinstalar el APK, y la integridad se verifica al descargar.",
-      },
-      {
-        choice: "PocketBase para sincronización, ranking y telemetría de investigación",
-        why: "Un solo binario propio. Los eventos se encolan localmente en JSONL y se sincronizan cuando aparece conexión.",
-      },
-      {
-        choice: "Presupuestos de rendimiento estrictos",
-        why: "< 50k triángulos para el modelo del hombro con LOD, texturas ETC2 ≤ 1024 px, < 100 draw calls por frame: medidos, no supuestos.",
-      },
-    ],
-    built: [
-      "Biblioteca de anatomía 3D interactiva con capas que se activan (huesos, músculos, nervios, bursas), procesada desde Z-Anatomy con Blender sin interfaz en Docker.",
-      "Motor de casos con 12 tipos de pasos: anamnesis, palpación sobre el modelo 3D, pruebas especiales guiadas por ángulos articulares, ranking diferencial, línea de tratamiento y más.",
-      "Gamificación configurable, incluida la calibración de confianza antes de cada diagnóstico.",
-      "Un contrato de nombres entre los modelos 3D y el código (bone_, muscle_, landmark_…) para reemplazar modelos borrador sin cambiar código.",
-    ],
-    note: "Todo el contenido clínico es un borrador pendiente de validación por un médico.",
   },
 };
 
-export const sideProjectsEs: Record<string, { title?: string; summary: string; status?: string }> = {
-  "Salon Manager": {
-    title: "Gestión de Salón",
-    summary: "App Flutter offline para un salón: ingresos y gastos, clientes, turnos con recordatorios y reportes. Ahora suma una app para clientes y una API.",
-    status: "En evolución · app cliente + API",
+export const teamProjectsEs: Record<string, { kind: string; summary: string; role: string; shotAlts?: string[] }> = {
+  xilef: {
+    kind: "Web · Gestión de negocios",
+    summary:
+      "Punto de venta y administración para negocios pequeños: ventas en varias monedas, inventario con informes de recepción, facturación, cuadre de caja y licencias que se comprueban sin conexión.",
+    role: "Backend en NestJS y buena parte del panel en React, en equipo.",
+    shotAlts: ["Panel de Xilef con datos de ejemplo: balance, ingresos, gastos y existencias, y un gráfico de ingresos y gastos de seis meses"],
   },
-  "Salary Fund Distribution": {
-    title: "Distribución del Fondo de Salario",
-    summary: "App de escritorio que distribuye un fondo de salario según el Acuerdo 10199/2025, con redondeo exacto al centavo y un build empaquetado que se autoverifica.",
-  },
-  "AC Estudio": { summary: "Sitio interactivo para estudiar Arquitectura de Computadoras, con su propio simulador de ensamblador 8086 y un laboratorio de memoria DDR." },
-  "Lenier Impresiones": { summary: "Sitio web para una imprenta, hecho y entregado para un cliente real y publicado en Vercel.", status: "Cliente real" },
-  "Matemática III": { summary: "Sitio para preparar el examen: teoría paso a paso, ejemplos resueltos y 185 ejercicios autocorregibles." },
-  "Powerball Oracle": { summary: "Analizador de tendencias de lotería que pide a modelos LLM gratuitos justificar cada número. Patrones, no promesas." },
-  "XILEF licensing": {
-    title: "Licencias XILEF",
-    summary: "Sistema de licencias offline para un producto comercial que estoy construyendo. Licencias firmadas con Ed25519 atadas a la máquina del cliente, números de secuencia monótonos para renovar y revocar, y cada artefacto se autoverifica antes de escribirse.",
-    status: "Producto en desarrollo",
+  dior: {
+    kind: "Web · Panel de operador",
+    summary:
+      "Panel para el operador de un servicio de apuestas: registra cada ronda, calcula los pagos en USD y CUP, guarda el historial y envía los resultados por WhatsApp.",
+    role: "API y su conexión con el panel, en equipo.",
+    shotAlts: ["Panel de operador de DIOR con datos de ejemplo: historial de rondas con filtros por región y moneda, y el total del banco con un gráfico por ganador"],
   },
 };
 
 export const buildingEs: Record<string, string> = {
   "salon-saas": "Caja y cierre de caja (hito 9)",
-  "mipyme-os": "Catálogo de productos y kardex",
   "gestion-salon": "App para clientes y sincronización con la API",
 };

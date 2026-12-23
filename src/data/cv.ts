@@ -95,15 +95,6 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
-        title: "MiPyme OS — management system for Cuban small businesses",
-        period: "Nov 2026 – present",
-        stack: "NestJS, React 19, PostgreSQL 18, Docker Compose",
-        repo: repo("mipyme-os"),
-        bullets: [
-          "Modular hexagonal monolith with self-testing architecture rules (dependency-cruiser), shared API contracts and a one-command Compose stack; phase 1: catalog and kardex.",
-        ],
-      },
-      {
         title: "ChatApp — real-time messaging platform",
         period: "Jan 2026 – Oct 2026",
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
@@ -113,11 +104,12 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
-        title: "OrtoSim CUBA — offline medical training game (undergraduate thesis)",
-        period: "Oct 2026 – present",
-        stack: "Godot 4, GDScript, GUT, PocketBase, Caddy, JSON Schema, Docker",
+        title: "El Impostor — party word game for Android and the web",
+        period: "Dec 2026",
+        stack: "Flutter, Dart, TypeScript, React 19, Cloudflare Workers, WebSockets, WebRTC",
+        repo: repo("el-impostor"),
         bullets: [
-          "Serious game for 2 GB RAM Android phones under hard budgets (< 60 MB APK, 30 FPS, < 100 draw calls); hexagonal domain behind five ports, 150 GUT test files.",
+          "Playable offline on one phone or online from the app and the browser in the same rooms; the server deals the cards and counts the votes, so each client only receives what its player may see.",
         ],
       },
     ],
@@ -189,15 +181,6 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
-        title: "MiPyme OS — gestión integral para MiPyMEs cubanas",
-        period: "nov 2026 – actualidad",
-        stack: "NestJS, React 19, PostgreSQL 18, Docker Compose",
-        repo: repo("mipyme-os"),
-        bullets: [
-          "Monolito modular hexagonal con reglas de arquitectura que se autoverifican (dependency-cruiser), contratos de API compartidos y todo el sistema en un comando con Compose; fase 1: catálogo y kardex.",
-        ],
-      },
-      {
         title: "ChatApp — plataforma de mensajería en tiempo real",
         period: "ene. 2026 – oct. 2026",
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
@@ -207,11 +190,12 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
-        title: "OrtoSim CUBA — juego serio de formación médica offline (tesis de grado)",
-        period: "oct. 2026 – actualidad",
-        stack: "Godot 4, GDScript, GUT, PocketBase, Caddy, JSON Schema, Docker",
+        title: "El Impostor — juego de palabras para Android y la web",
+        period: "dic. 2026",
+        stack: "Flutter, Dart, TypeScript, React 19, Cloudflare Workers, WebSockets, WebRTC",
+        repo: repo("el-impostor"),
         bullets: [
-          "Juego serio para Android de 2 GB de RAM con presupuestos estrictos (APK < 60 MB, 30 FPS, < 100 draw calls); dominio hexagonal detrás de cinco puertos, 150 archivos de pruebas GUT.",
+          "Se juega sin internet en un solo teléfono u online desde la app y el navegador en las mismas salas; el servidor reparte las cartas y cuenta los votos, así cada cliente recibe solo lo que su jugador puede ver.",
         ],
       },
     ],
