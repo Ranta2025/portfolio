@@ -4,6 +4,7 @@ import DeviceShot from "./DeviceShot.astro";
 import RepoLink from "./RepoLink.astro";
 import type { CaseStudy } from "../data/projects";
 import { localePath, ui, type Lang } from "../i18n/ui";
+import { toneStyle } from "../data/tones";
 import { resolveShots } from "../lib/shots";
 
 interface Props {
@@ -14,31 +15,33 @@ interface Props {
 
 const { study, next, lang } = Astro.props;
 const t = ui[lang].case;
-const [lead, ...gallery] = resolveShots(study.slug, study.shots);
+const shots = resolveShots(study.slug, study.shots);
+// The header shows one wide screen, or up to three phones side by side.
+const leadIsPhone = shots[0]?.frame === "phone";
+const lead = leadIsPhone ? shots.filter((s) => s.frame === "phone").slice(0, 3) : shots.slice(0, 1);
+const gallery = shots.filter((s) => !lead.includes(s));
+const [name, tagline] = study.title.split(" — ");
 const phones = gallery.filter((s) => s.frame === "phone");
 const wide = gallery.filter((s) => s.frame !== "phone");
 ---
 
 <Base title={study.title} description={study.summary} lang={lang}>
   <article class="case">
-    <header class="container case-head">
-      <a class="back" href={localePath(lang, "/") + "#work"}>← {t.all}</a>
-      <p class="eyebrow">{study.kind}</p>
-      <h1 class="case-title">{study.title}</h1>
-      <p class="case-summary muted">{study.summary}</p>
-    </header>
-
-    {
-      lead && (
-        <div class="container">
-          <div class="lead-panel">
-            <DeviceShot shot={lead} sizes="(min-width: 64rem) 56rem, 92vw" eager />
-          </div>
-        </div>
-      )
-    }
-
     <div class="container">
+      <a class="back" href={localePath(lang, "/") + "#work"}>← {t.all}</a>
+      <header class="case-head" style={toneStyle(study.slug)}>
+        <div class="case-intro">
+          <h1 class="case-title">{name}</h1>
+          <p class="case-tagline">{tagline ? tagline.charAt(0).toUpperCase() + tagline.slice(1) : study.kind}</p>
+          <p class="case-summary">{study.summary}</p>
+        </div>
+        {lead.length > 0 && (
+          <div class:list={["lead", leadIsPhone ? "lead--phones" : "lead--wide"]}>
+            {lead.map((shot) => <DeviceShot shot={shot} sizes={leadIsPhone ? "16rem" : "(min-width: 64rem) 62rem, 92vw"} eager />)}
+          </div>
+        )}
+      </header>
+
       <ul class="metrics" aria-label={t.keyNumbers}>
         {
           study.metrics.map((m) => (
@@ -77,7 +80,7 @@ const wide = gallery.filter((s) => s.frame !== "phone");
       <div class="case-main">
         <section class="block">
           <h2 class="block-title">{t.context}</h2>
-          <p class="lead">{study.context}</p>
+          <p class="context">{study.context}</p>
         </section>
 
         <section class="block">
@@ -87,19 +90,16 @@ const wide = gallery.filter((s) => s.frame !== "phone");
 
         <section class="block">
           <h2 class="block-title">{t.decisions}</h2>
-          <ol class="decisions">
+          <ul class="decisions">
             {
-              study.decisions.map((d, i) => (
+              study.decisions.map((d) => (
                 <li>
-                  <span class="decision-index">{i + 1}</span>
-                  <div>
-                    <h3>{d.choice}</h3>
-                    <p class="muted">{d.why}</p>
-                  </div>
+                  <h3>{d.choice}</h3>
+                  <p class="muted">{d.why}</p>
                 </li>
               ))
             }
-          </ol>
+          </ul>
         </section>
 
         <section class="block">
@@ -114,90 +114,111 @@ const wide = gallery.filter((s) => s.frame !== "phone");
       gallery.length > 0 && (
         <section class="container gallery-section" aria-label={t.screens}>
           <h2 class="block-title">{t.screens}</h2>
-          {phones.length > 0 && (
-            <div class="gallery gallery--phones">
-              {phones.map((shot) => <DeviceShot shot={shot} sizes="18rem" caption />)}
-            </div>
-          )}
-          {wide.length > 0 && (
-            <div class="gallery">
-              {wide.map((shot) => <DeviceShot shot={shot} sizes="(min-width: 64rem) 36rem, 92vw" caption />)}
-            </div>
-          )}
+          <div class="gallery">
+            {phones.map((shot) => <DeviceShot shot={shot} sizes="18rem" caption />)}
+            {wide.map((shot) => <DeviceShot shot={shot} sizes="(min-width: 64rem) 52rem, 92vw" caption />)}
+          </div>
         </section>
       )
     }
 
     <nav class="container next" aria-label={t.next}>
-      <span class="eyebrow">{t.next}</span>
-      <a href={localePath(lang, `/work/${next.slug}/`)}>{next.title} →</a>
+      <a style={toneStyle(next.slug)} href={localePath(lang, `/work/${next.slug}/`)}>
+        <span>{t.next}</span>
+        <strong>{next.title.split(" — ")[0]} →</strong>
+      </a>
     </nav>
   </article>
 </Base>
 
 <style>
   .case {
-    padding-block: clamp(2.5rem, 7vw, 4rem) clamp(3rem, 8vw, 5rem);
+    padding-block: 1rem clamp(3rem, 7vw, 5rem);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--text);
   }
   .case-head {
     display: grid;
-    gap: 1rem;
+    gap: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0;
+    border-radius: var(--radius);
+    background: var(--tone-bg);
+    color: var(--tone-ink);
+    overflow: hidden;
   }
-  .back {
-    justify-self: start;
-    color: var(--muted);
-    text-decoration: none;
-    margin-bottom: 1rem;
+  .case-intro {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 44rem;
+    padding-bottom: clamp(0rem, 2vw, 1rem);
   }
   .case-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    max-width: 22ch;
+    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
   }
-  .block-title {
-    font-size: 1.25rem;
+  .case-tagline {
+    font-size: clamp(1.1875rem, 2.2vw, 1.4375rem);
+    font-weight: 600;
   }
   .case-summary {
-    font-size: 1.1875rem;
-    max-width: var(--measure);
+    font-size: 1.125rem;
+    color: color-mix(in srgb, var(--tone-ink) 82%, var(--tone-bg));
   }
-  .lead-panel {
-    display: grid;
-    place-items: center;
+  .lead {
+    max-height: clamp(20rem, 48vw, 36rem);
+    overflow: hidden;
+  }
+  .lead--wide {
+    padding: 0.75rem 0.5rem 0;
+  }
+  .lead--phones {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(0.875rem, 3vw, 2.5rem);
+    padding-top: 0.75rem;
+  }
+  .lead--phones :global(.device) {
+    flex: 0 1 16rem;
+  }
+  .lead--phones :global(.device:nth-child(even)) {
     margin-top: 2.5rem;
-    padding: clamp(1.25rem, 5vw, 3.5rem);
-    background: var(--panel);
-    border-radius: var(--radius);
   }
-  .lead-panel :global(.device--browser),
-  .lead-panel :global(.device--window),
-  .lead-panel :global(.device--landscape) {
-    width: min(100%, 56rem);
+  .block-title {
+    font-size: 1.5rem;
   }
 
   .metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
-    gap: 1px;
-    margin-block: 2.5rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: 1.5rem 2rem;
+    padding-block: 2.5rem;
     list-style: none;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
   }
   .metrics li {
     display: grid;
     gap: 0.25rem;
-    padding: 1.25rem;
-    background: var(--bg);
+    align-content: start;
   }
   .metrics strong {
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
   .metrics span {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .case-body {
@@ -241,29 +262,30 @@ const wide = gallery.filter((s) => s.frame !== "phone");
     gap: 1rem;
     padding-block: 2rem;
     border-top: 1px solid var(--line);
-    max-width: var(--measure);
   }
-  .lead {
-    font-size: 1.125rem;
+  .context {
+    max-width: 44rem;
+    font-size: 1.1875rem;
+  }
+  .block .list,
+  .decisions {
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    column-gap: 3rem;
   }
   .decisions {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.5rem 3rem;
     list-style: none;
     padding: 0;
   }
   .decisions li {
     display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-  .decision-index {
-    color: var(--accent);
-    padding-top: 0.2rem;
+    align-content: start;
+    gap: 0.375rem;
   }
   .decisions h3 {
-    font-size: 1.0625rem;
-    margin-bottom: 0.25rem;
+    font-size: 1.1875rem;
+    line-height: 1.25;
   }
   .note {
     padding: 0.75rem 1rem;
@@ -276,29 +298,41 @@ const wide = gallery.filter((s) => s.frame !== "phone");
   .gallery-section {
     display: grid;
     gap: 1.5rem;
-    padding-block: 2.5rem;
-    border-top: 1px solid var(--line);
+    padding-block: 1.5rem 3.5rem;
   }
+  /* Phones keep their size and a wide screen takes the rest of the row. */
   .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
-    gap: 2.5rem 2rem;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
   }
-  .gallery--phones {
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  .gallery :global(.device--phone) {
+    flex: 0 1 16rem;
+  }
+  .gallery :global(.device:not(.device--phone)) {
+    flex: 1 1 min(32rem, 100%);
+  }
+  @media (max-width: 40rem) {
+    .gallery {
+      justify-content: center;
+    }
   }
 
-  .next {
-    display: grid;
-    gap: 0.5rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--line);
-  }
   .next a {
-    font-size: clamp(1.375rem, 3.5vw, 1.75rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    display: grid;
+    margin-top: 1rem;
+    gap: 0.25rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius);
+    background: var(--tone-bg);
+    color: var(--tone-ink);
     text-decoration: none;
+  }
+  .next strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 </style>

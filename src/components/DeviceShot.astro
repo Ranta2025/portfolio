@@ -51,7 +51,7 @@ const widths = [480, 800, 1200, 1600, 2000].filter((w) => w <= shot.image.width)
     width: 100%;
     overflow: hidden;
     background: var(--device);
-    box-shadow: 0 0 0 1px var(--device-edge), 0 14px 30px -16px rgb(18 32 26 / 0.35);
+    box-shadow: 0 0 0 1px var(--device-edge), 0 24px 48px -24px rgb(6 20 14 / 0.55);
   }
   .device-screen {
     display: block;
@@ -61,7 +61,7 @@ const widths = [480, 800, 1200, 1600, 2000].filter((w) => w <= shot.image.width)
 
   .device--browser .device-body,
   .device--window .device-body {
-    border-radius: 10px;
+    border-radius: 12px;
   }
   .device-bar {
     display: flex;
@@ -82,8 +82,14 @@ const widths = [480, 800, 1200, 1600, 2000].filter((w) => w <= shot.image.width)
     background: var(--device-edge);
   }
 
-  .device--phone .device-body {
+  /* The width limit goes on the figure: the frame padding is a share of it. */
+  .device--phone {
+    width: 100%;
     max-width: 18rem;
+    justify-self: center;
+  }
+  .device--phone .device-body {
+    box-shadow: 0 0 0 1px light-dark(transparent, var(--device-edge)), 0 24px 48px -24px rgb(6 20 14 / 0.55);
     padding: 2.2%;
     /* Proportional, so a small phone does not cut the corners of its screen. */
     border-radius: 9% / 4.2%;

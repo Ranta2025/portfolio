@@ -40,13 +40,13 @@ const repo = (name: string) => `github.com/Ranta2025/${name}`;
 export const cv: Record<Lang, CvContent> = {
   en: {
     lang: "en",
-    role: "Full-Stack Software Engineer · AI-native development",
+    role: "Junior Full-Stack Developer · Web and mobile",
     location: "Havana, Cuba · relocating to La Palma, Spain",
     authorization: "Spanish citizen · EU work authorization",
     labels: {
       summary: "Profile",
       experience: "Freelance experience",
-      ai: "AI-native engineering",
+      ai: "AI-assisted development",
       projects: "Selected projects",
       skills: "Skills",
       education: "Education",
@@ -55,34 +55,34 @@ export const cv: Record<Lang, CvContent> = {
       otherLang: "Versión en español",
     },
     summary:
-      "Full-stack software engineer who ships complete products for real clients, from requirements to tests, packaging and support: Go and TypeScript backends, React web apps, Flutter mobile and Python desktop tools. I work AI-native: I direct coding agents through written specs, reviewable units and tests, and own every line that ships.",
+      "Junior full-stack developer and third-year Computer Science student. I have delivered software to real clients, covering requirements, development, testing, packaging and support. I work with Go and TypeScript on the backend, React on the web, Flutter on mobile and Python on the desktop. I use AI coding agents with written specifications, automated tests and code review, and I take full responsibility for the code I deliver.",
     experience: [
       {
-        title: "Salon Manager — offline-first mobile app",
-        client: "Freelance · hair salon",
+        title: "Salon Manager — offline mobile app",
+        client: "Freelance · beauty salon",
         period: "Sep 2026",
         stack: "Flutter, Dart, sqflite, Provider",
         repo: repo("gestion-salon"),
         bullets: [
-          "Gathered requirements with the owner and delivered finances, clients, appointments with reminders, cash closing and PDF/CSV reports, fully on-device with no backend or recurring cost.",
-          "Repositories tested against real in-memory SQLite; restore validates the backup before touching data.",
+          "Gathered requirements with the owner and delivered an app for finances, clients, appointments with reminders, cash closing and PDF/CSV reports. It works fully offline, with no server costs.",
+          "Tested data access against a real SQLite database and added backups that are validated before any data is restored.",
         ],
       },
       {
         title: "Salary Fund Distribution — Acuerdo 10199/2025",
-        client: "Freelance · client organization",
+        client: "Freelance · organization",
         period: "Oct 2026",
         stack: "Python, tkinter, pytest, PyInstaller",
         repo: repo("fondo-salario-acuerdo-10199"),
         bullets: [
-          "Turned a 2025 Cuban regulation into an offline desktop app that distributes unexecuted salary funds, with configurable weights so each unit can match its own rules.",
-          "Totals reconcile to the cent (largest-remainder rounding); domain logic isolated and covered by 100+ pytest tests; auditable Excel export.",
+          "Translated a 2025 Cuban regulation into an offline desktop app that distributes unspent salary funds, with weights each unit can configure.",
+          "Ensured totals match to the cent, covered the calculation logic with more than 100 automated tests and added an auditable Excel export.",
         ],
       },
     ],
     ai: [
-      "Agent-driven workflow: requirements become numbered specs; coding agents (Claude Code, opencode) implement them in reviewable units; every change passes tests, multi-lens AI review and my own diff review.",
-      "Built agent-bridge (github.com/Ranta2025/agent-bridge, MIT): links Claude Code to gentle-shell agents (orchestrated by gentle-ai) and tracks tasks to completion — state machine with delivery confirmation and retries, policy-driven auto-approver that never allows push, force or secret paths, RAM guard, 197 tests.",
+      "I write numbered specifications that coding agents (Claude Code, opencode) implement in small changes. Each change goes through automated tests, an AI review and my own code review.",
+      "Built agent-bridge (github.com/Ranta2025/agent-bridge, MIT): a tool that assigns tasks from Claude Code to gentle-shell agents and tracks them to completion, with delivery confirmation, retries, rule-based approvals and 197 automated tests.",
     ],
     projects: [
       {
@@ -91,7 +91,8 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Go, React, PostgreSQL 16, PWA, WebSockets, Docker",
         repo: repo("salon-saas"),
         bullets: [
-          "Feature-organized hexagonal Go backend; tenant isolation on salon_id (403/404 without leaking existence) and no double bookings enforced by Postgres EXCLUDE constraints; live public demo.",
+          "Developed a Go backend with hexagonal architecture that isolates each salon's data and prevents double bookings through PostgreSQL constraints.",
+          "Built bookings, point of sale, inventory, staff pay and a front desk that keeps working offline, with more than 330 test files.",
         ],
       },
       {
@@ -100,7 +101,8 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
         repo: repo("chatapp"),
         bullets: [
-          "Designed a 7-service platform: 1:1 and group chat, receipts, presence, media, voice notes, video calls and Web Push; group permissions enforced server-side.",
+          "Designed and developed a seven-service platform with one-to-one and group chat, media, voice notes, video calls and push notifications.",
+          "Added an offline message queue, server-side group permissions, and unit, integration and end-to-end tests in continuous integration.",
         ],
       },
       {
@@ -109,30 +111,31 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Flutter, Dart, TypeScript, React 19, Cloudflare Workers, WebSockets, WebRTC",
         repo: repo("el-impostor"),
         bullets: [
-          "Playable offline on one phone or online from the app and the browser in the same rooms; the server deals the cards and counts the votes, so each client only receives what its player may see.",
+          "Published a game to play offline on a single phone, or online from Android and the browser (importor.vercel.app).",
+          "Kept the online game logic on the server, so each client receives only the information its player is allowed to see.",
         ],
       },
     ],
     skills: [
       { area: "Languages", items: "Go, TypeScript, Python, Dart, GDScript, Java" },
       { area: "Backend & data", items: "Gin, REST, WebSockets, PostgreSQL, Redis, SQLite, PocketBase, S3/MinIO" },
-      { area: "Clients", items: "React 19, PWA (service workers, IndexedDB, Web Push), Flutter, Godot 4" },
-      { area: "AI tooling", items: "Claude Code, opencode, MCP, agent skills/hooks/plugins, spec-driven dev, AI review" },
+      { area: "Web & mobile", items: "React 19, PWA (service workers, IndexedDB, Web Push), Flutter, Godot 4" },
+      { area: "AI tooling", items: "Claude Code, opencode, MCP, agent skills and plugins, spec-driven development" },
       { area: "Quality & delivery", items: "go test, Playwright, pytest, GUT, GitHub Actions, Docker Compose, Nginx, Caddy" },
     ],
     education:
-      "B.Eng. in Computer Science, University of Information Sciences (UCI), Havana — 3rd of 4 years, expected 2028",
-    languages: ["Spanish — native", "English — B1 (certification exam March 2027)"],
+      "B.Eng. in Computer Science, University of Information Sciences (UCI), Havana. Third of four years, expected graduation in 2028",
+    languages: ["Spanish: native", "English: B1 (certification exam in March 2027)"],
   },
   es: {
     lang: "es",
-    role: "Ingeniero de software full stack · desarrollo nativo con IA",
+    role: "Desarrollador full stack junior · Web y móvil",
     location: "La Habana, Cuba · traslado a La Palma, España",
     authorization: "Ciudadano español · permiso de trabajo en la UE",
     labels: {
       summary: "Perfil",
       experience: "Experiencia freelance",
-      ai: "Ingeniería con IA",
+      ai: "Desarrollo asistido por IA",
       projects: "Proyectos destacados",
       skills: "Competencias",
       education: "Formación",
@@ -141,43 +144,44 @@ export const cv: Record<Lang, CvContent> = {
       otherLang: "English version",
     },
     summary:
-      "Ingeniero de software full stack que entrega productos completos a clientes reales, desde los requisitos hasta las pruebas, el empaquetado y el soporte: backends en Go y TypeScript, web en React, móvil en Flutter y escritorio en Python. Trabajo de forma nativa con IA: dirijo agentes de código con especificaciones, unidades revisables y pruebas, y respondo por cada línea entregada.",
+      "Desarrollador full stack junior y estudiante de tercer curso de Ingeniería en Ciencias Informáticas. He entregado software a clientes reales, con requisitos, desarrollo, pruebas, empaquetado y soporte a mi cargo. Trabajo con Go y TypeScript en el backend, React en la web, Flutter en móvil y Python en escritorio. Utilizo agentes de IA con especificaciones escritas, pruebas automatizadas y revisión de código, y asumo plena responsabilidad por el código que entrego.",
     experience: [
       {
-        title: "Gestión Salón — app móvil offline-first",
-        client: "Freelance · salón de peluquería",
+        title: "Gestión de Salón — aplicación móvil sin conexión",
+        client: "Freelance · salón de belleza",
         period: "sep. 2026",
         stack: "Flutter, Dart, sqflite, Provider",
         repo: repo("gestion-salon"),
         bullets: [
-          "Levanté los requisitos con la dueña y entregué finanzas, clientes, citas con recordatorios, cierre de caja e informes PDF/CSV, todo en el dispositivo, sin backend ni costes recurrentes.",
-          "Repositorios probados contra SQLite real en memoria; la restauración valida la copia antes de tocar datos.",
+          "Definí los requisitos con la propietaria y entregué una app para finanzas, clientes, citas con recordatorios, cierre de caja e informes PDF/CSV. Funciona sin conexión y sin costes de servidor.",
+          "Probé el acceso a datos con una base SQLite real e incorporé copias de seguridad que se validan antes de restaurarse.",
         ],
       },
       {
         title: "Reparto del fondo de salario — Acuerdo 10199/2025",
-        client: "Freelance · organización cliente",
+        client: "Freelance · organización",
         period: "oct. 2026",
         stack: "Python, tkinter, pytest, PyInstaller",
         repo: repo("fondo-salario-acuerdo-10199"),
         bullets: [
-          "Convertí una normativa cubana de 2025 en una app de escritorio offline que reparte el fondo de salario no ejecutado, con pesos configurables por unidad.",
-          "Totales que cuadran al céntimo (mayor resto); dominio aislado con más de 100 pruebas en pytest; exportación auditable a Excel.",
+          "Trasladé una normativa cubana de 2025 a una aplicación de escritorio sin conexión que reparte el fondo de salario no ejecutado, con ponderaciones configurables por unidad.",
+          "Garanticé que los totales cuadran al céntimo, cubrí la lógica de cálculo con más de 100 pruebas automatizadas y añadí una exportación auditable a Excel.",
         ],
       },
     ],
     ai: [
-      "Flujo dirigido por agentes: requisitos en especificaciones numeradas; agentes de código (Claude Code, opencode) las implementan por unidades revisables; cada cambio pasa pruebas, revisión por IA y mi revisión del diff.",
-      "Construí agent-bridge (github.com/Ranta2025/agent-bridge, MIT): conecta Claude Code con los agentes de gentle-shell (orquestados en el entorno de gentle-ai) y sigue las tareas delegadas hasta el final — máquina de estados con confirmación de entrega y reintentos, autoaprobador por políticas que nunca permite push, force ni rutas de secretos, límite de RAM, 197 pruebas.",
+      "Redacto especificaciones numeradas que los agentes de código (Claude Code, opencode) implementan en cambios pequeños. Cada cambio pasa por pruebas automatizadas, una revisión con IA y mi propia revisión del código.",
+      "Desarrollé agent-bridge (github.com/Ranta2025/agent-bridge, MIT), que asigna tareas de Claude Code a agentes de gentle-shell y las sigue hasta que terminan, con reintentos, aprobaciones por reglas y 197 pruebas automatizadas.",
     ],
     projects: [
       {
-        title: "Salón SaaS — plataforma multi-tenant para salones",
-        period: "nov 2026 – actualidad",
+        title: "Salón SaaS — plataforma de gestión para salones",
+        period: "nov. 2026 – actualidad",
         stack: "Go, React, PostgreSQL 16, PWA, WebSockets, Docker",
         repo: repo("salon-saas"),
         bullets: [
-          "Backend en Go hexagonal por funcionalidad; aislamiento por salon_id (403/404 sin filtrar existencia) y sin reservas dobles gracias a restricciones EXCLUDE de Postgres; demo pública en vivo.",
+          "Desarrollé un backend en Go con arquitectura hexagonal que aísla los datos de cada salón e impide las reservas dobles mediante restricciones de PostgreSQL.",
+          "Implementé reservas, punto de venta, inventario, pagos al equipo y uso sin conexión, con más de 330 archivos de pruebas.",
         ],
       },
       {
@@ -186,7 +190,8 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
         repo: repo("chatapp"),
         bullets: [
-          "Plataforma de 7 servicios: chat 1:1 y grupal, confirmaciones, presencia, multimedia, notas de voz, videollamadas y Web Push; permisos de grupo validados en el servidor.",
+          "Diseñé y desarrollé una plataforma de siete servicios con chat individual y grupal, multimedia, notas de voz, videollamadas y notificaciones push.",
+          "Incorporé una cola de mensajes sin conexión, permisos de grupo validados en el servidor y pruebas unitarias, de integración y de extremo a extremo en integración continua.",
         ],
       },
       {
@@ -195,19 +200,20 @@ export const cv: Record<Lang, CvContent> = {
         stack: "Flutter, Dart, TypeScript, React 19, Cloudflare Workers, WebSockets, WebRTC",
         repo: repo("el-impostor"),
         bullets: [
-          "Se juega sin internet en un solo teléfono u online desde la app y el navegador en las mismas salas; el servidor reparte las cartas y cuenta los votos, así cada cliente recibe solo lo que su jugador puede ver.",
+          "Publiqué un juego para usar sin conexión en un solo teléfono, o en línea desde Android y el navegador (importor.vercel.app).",
+          "Situé la lógica de la partida en el servidor, de modo que cada cliente recibe solo lo que su jugador puede ver.",
         ],
       },
     ],
     skills: [
       { area: "Lenguajes", items: "Go, TypeScript, Python, Dart, GDScript, Java" },
       { area: "Backend y datos", items: "Gin, REST, WebSockets, PostgreSQL, Redis, SQLite, PocketBase, S3/MinIO" },
-      { area: "Clientes", items: "React 19, PWA (service workers, IndexedDB, Web Push), Flutter, Godot 4" },
-      { area: "Herramientas de IA", items: "Claude Code, opencode, MCP, skills/hooks/plugins de agentes, especificaciones, revisión con IA" },
+      { area: "Web y móvil", items: "React 19, PWA (service workers, IndexedDB, Web Push), Flutter, Godot 4" },
+      { area: "Herramientas de IA", items: "Claude Code, opencode, MCP, skills y plugins para agentes, desarrollo guiado por especificaciones" },
       { area: "Calidad y entrega", items: "go test, Playwright, pytest, GUT, GitHub Actions, Docker Compose, Nginx, Caddy" },
     ],
     education:
-      "Ingeniería en Ciencias Informáticas, UCI (La Habana) — 3.er curso de 4, fin previsto en 2028",
-    languages: ["Español — nativo", "Inglés — B1 (certificación en marzo de 2027)"],
+      "Ingeniería en Ciencias Informáticas, UCI (La Habana). Tercer curso de cuatro, con graduación prevista en 2028",
+    languages: ["Español: nativo", "Inglés: B1 (examen de certificación en marzo de 2027)"],
   },
 };

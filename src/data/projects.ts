@@ -56,7 +56,6 @@ export interface TeamProject {
 
 export interface Building {
   repo: string;
-  branch: string;
   title: string;
   note: string;
   /** Case-study page that explains the project. */
@@ -72,54 +71,55 @@ export const caseStudies: CaseStudy[] = [
     featured: 3,
     title: "Salon SaaS — multi-tenant platform for salons",
     summary:
-      "A multi-tenant SaaS where every salon gets an isolated space: bookings, clients, services, point of sale and cash closing, realtime notifications and an offline-first PWA for the front desk.",
+      "Bookings, clients, point of sale and cash closing for multiple salons, with each salon's data fully isolated. The front desk keeps working offline.",
     period: "Nov 2026 — present",
-    status: "In development · live demo",
+    status: "In development",
     kind: "SaaS · Backend · Multi-tenant",
     stack: ["Go", "React", "PostgreSQL 16", "PWA", "WebSockets", "Docker", "Cloudflare Pages", "Render"],
     repo: gh("salon-saas"),
-    live: "https://salon-saas-5p9.pages.dev",
     shots: [
       { file: "landing.png", alt: "Public page of a demo salon, where clients book", frame: "phone" },
       { file: "panel.png", alt: "Owner panel with the summary of the day", frame: "phone" },
     ],
     metrics: [
-      { value: "1", label: "Go package per feature, hexagonal inside" },
-      { value: "409", label: "not two rows: overlaps blocked by the database" },
-      { value: "¢", label: "money stored as integer cents, never floats" },
-      { value: "MIT", label: "open source with a public demo" },
+      { value: "330+", label: "test files across API and web" },
+      { value: "409", label: "conflict response: the database rejects overlapping bookings" },
+      { value: "38", label: "versioned SQL migrations" },
+      { value: "MIT", label: "open source" },
     ],
     context:
-      "A product to show real engineering decisions instead of a toy CRUD: multi-tenancy, concurrency, offline use and ports and adapters, with a public demo seeded with a full salon.",
+      "A platform for managing several salons from a single system. I built it to work on problems that appear in production software: data isolation between customers, simultaneous bookings and offline use.",
     constraints: [
-      "Every row belongs to a salon; another salon's data must be invisible, not just forbidden.",
-      "Two clients booking the same slot at the same time must never both succeed.",
-      "The front desk keeps working when the connection drops.",
-      "Free hosting: the API sleeps after 15 minutes and SMTP ports are blocked.",
+      "Every record belongs to one salon, and no salon may find out that another salon's data exists.",
+      "Two clients must never be able to book the same slot, even at the same instant.",
+      "The front desk must keep working when the connection drops.",
+      "It must run on free hosting, where the API sleeps after 15 minutes and SMTP ports are blocked.",
     ],
     decisions: [
       {
-        choice: "Code organized by feature, hexagonal inside each one",
-        why: "domain, ports and kernel know nothing about HTTP or SQL; cmd/api is the only composition root that wires concrete adapters.",
+        choice: "Code organized by feature, with hexagonal architecture",
+        why: "Business rules do not depend on HTTP or SQL, and concrete adapters are connected in a single place (cmd/api).",
       },
       {
         choice: "Tenant isolation on salon_id",
-        why: "Without membership the API answers 403, and a resource from another salon answers 404 so its existence does not leak.",
+        why: "Users without membership get a 403. Requests for another salon's resources get a 404, which does not reveal that they exist.",
       },
       {
-        choice: "No double bookings enforced by Postgres (EXCLUDE USING gist)",
-        why: "A check before inserting is not enough under concurrency; the database turns the second request into a 409.",
+        choice: "Double bookings prevented by PostgreSQL (EXCLUDE USING gist)",
+        why: "Checking availability before inserting is not enough under concurrency, so the database rejects the second request and the API returns a 409.",
       },
       {
-        choice: "Photos outside the database behind ports.PhotoStorage",
-        why: "A local volume today, the same interface S3 or MinIO would implement tomorrow.",
+        choice: "Photos stored outside the database, behind an interface",
+        why: "They use a local volume today and can move to S3 or MinIO without changing the business logic.",
       },
     ],
     built: [
-      "Public landing where clients book, with the booking appearing live in the salon's agenda.",
-      "Owner panel: agenda, clients with photos, services, team, schedules, products and packages.",
-      "Point of sale and cash closing (in progress on the current milestone).",
-      "Documented free deployment, traps included.",
+      "Public booking page where clients book, cancel or reschedule, with changes shown in the salon's calendar in real time.",
+      "Calendar for each professional, with weekly schedules, time off, absence cover and limited-capacity stations.",
+      "Point of sale with inventory, prepaid packages, loyalty rewards and cash closing.",
+      "Staff pay (fixed, commission or mixed) with closed payroll periods, plus expense and profit tracking.",
+      "Waiting list, post-visit reviews, audit log and optional two-factor authentication for owners.",
+      "Online deposit flow with a replaceable payment gateway, currently connected to a simulated bank with signed notifications.",
     ],
   },
   {
@@ -128,9 +128,9 @@ export const caseStudies: CaseStudy[] = [
     featured: 1,
     title: "ChatApp — real-time messaging",
     summary:
-      "A complete real-time messaging platform: Go backend, React 19 PWA that keeps working offline, seven Docker services.",
+      "A complete messaging platform with a Go backend and an installable React 19 web app that keeps working offline.",
     period: "Jan 2026 — Oct 2026",
-    status: "Shipped · paused since Oct 2026",
+    status: "Completed, paused since October 2026",
     kind: "Full stack · Real-time · PWA",
     stack: ["Go", "Gin", "React 19", "PostgreSQL 16", "Redis", "MinIO", "WebSockets", "Playwright", "Docker", "Nginx"],
     repo: gh("chatapp"),
@@ -143,59 +143,59 @@ export const caseStudies: CaseStudy[] = [
       { value: "128", label: "Go test files" },
       { value: "148", label: "frontend test files" },
       { value: "7", label: "Docker services" },
-      { value: "CI", label: "unit, integration and e2e" },
+      { value: "CI", label: "unit, integration and end-to-end tests" },
     ],
     context:
-      "A product-grade project to own a real-time system end to end: authentication, delivery semantics, media, groups, calls and offline behavior — not a tutorial chat.",
+      "I built ChatApp to develop a complete real-time system on my own, covering authentication, message delivery, media, groups, calls and offline use.",
     constraints: [
-      "Users on unreliable connections: messages written offline must not be lost.",
-      "Sessions must survive token theft attempts and brute force.",
-      "Must run on free tiers (Render + Vercel) or on a single machine behind Cloudflare Tunnel.",
+      "Messages written on an unreliable connection must not be lost.",
+      "Accounts must be protected against token theft and brute-force attacks.",
+      "It must run on free hosting plans (Render and Vercel) or on a single machine behind Cloudflare Tunnel.",
     ],
     decisions: [
       {
-        choice: "15-minute JWT in an HttpOnly cookie plus an opaque, rotated, revocable refresh token",
-        why: "No token is readable from JavaScript, and a leaked access token expires fast.",
+        choice: "15-minute JWT in an HttpOnly cookie, with a rotating, revocable refresh token",
+        why: "JavaScript cannot read any token, and a leaked access token expires quickly.",
       },
       {
-        choice: "Layered defenses on auth",
-        why: "bcrypt, account lockout after 5 failed attempts, one-time codes and per-IP rate limits on login, codes and email sending.",
+        choice: "Several layers of protection for authentication",
+        why: "Passwords are hashed with bcrypt, accounts lock after five failed attempts, and login, one-time codes and emails have per-IP rate limits.",
       },
       {
         choice: "Group permissions enforced on the server for both REST and WebSocket",
-        why: "The client only reflects permissions; it never decides them.",
+        why: "The client only displays permissions and never decides them.",
       },
       {
         choice: "Service worker caches the app shell only",
-        why: "API, WebSocket and media always go to the network, so users never see stale data. Updates wait for user confirmation instead of replacing a running tab.",
+        why: "API, WebSocket and media requests always go to the network, so users never see outdated data. Updates are applied only when the user confirms.",
       },
       {
         choice: "Offline outbox in IndexedDB",
-        why: "Text messages written without a connection survive reloads and are sent in order on reconnect.",
+        why: "Text messages written offline survive page reloads and are sent in order when the connection returns.",
       },
       {
         choice: "S3-compatible object storage (MinIO)",
-        why: "Media storage can move to any S3 provider without code changes.",
+        why: "Media files can move to any S3 provider without code changes.",
       },
     ],
     built: [
-      "1:1 and group chat with sent → delivered → seen states, typing indicators and presence.",
-      "Edit, delete-for-everyone, reply and forward, voice notes, stickers and media uploads with content verification.",
-      "Group roles and WhatsApp-style permissions with persisted system messages.",
-      "Voice and video calls through ZegoCloud with per-room tokens, plus call history.",
-      "Web Push notifications (VAPID) that open the right chat.",
-      "Go unit and integration tests behind build tags, and Playwright e2e covering login, groups with media, offline sending and Web Push, all in GitHub Actions.",
+      "One-to-one and group chat with sent, delivered and seen states, typing indicators and online presence.",
+      "Message editing, deletion for everyone, replies, forwarding, voice notes, stickers and media uploads with content verification.",
+      "Group roles and permissions, with system messages saved in the conversation history.",
+      "Voice and video calls through ZegoCloud, with per-room tokens and call history.",
+      "Web Push notifications that open the corresponding chat.",
+      "Unit and integration tests in Go, and Playwright end-to-end tests for login, groups, offline sending and Web Push, all run in GitHub Actions.",
     ],
   },
   {
     slug: "el-impostor",
     platform: "mobile",
     featured: 2,
-    title: "El Impostor",
+    title: "El Impostor — party word game",
     summary:
-      "A party word game for Android: play offline by passing one phone around, or online from the app and the browser with rooms, chat and voice.",
+      "A word game for Android and the web. Groups can play offline on a single phone, or online in rooms with chat and voice.",
     period: "Dec 2026",
-    status: "Published · version 0.4",
+    status: "Published, version 0.4",
     kind: "Mobile app · Game · Online",
     stack: ["Flutter", "Dart", "TypeScript", "React 19", "PWA", "WebSockets", "WebRTC", "Cloudflare Workers"],
     repo: gh("el-impostor"),
@@ -210,50 +210,50 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       { value: "8", label: "game modes" },
       { value: "3–20", label: "players per game" },
-      { value: "2", label: "clients on the same rooms: app and web" },
+      { value: "2", label: "platforms in the same rooms: app and web" },
       { value: "0", label: "accounts needed to play" },
     ],
     context:
-      "A game for a table full of friends. Everybody gets the same secret word except the impostors, and the group has to find them by talking. It had to work with no connection at all, and later also with friends who are somewhere else.",
+      "A game for groups of friends. Everyone receives the same secret word except the impostors, and the group has to identify them through conversation. It was first designed for offline play and later extended to online games.",
     constraints: [
       "The in-person game must work with no internet, accounts or payments.",
-      "Nobody may see another player's card, on the shared phone or over the network.",
-      "Updates have to survive slow connections, because the app is distributed as an APK.",
+      "No player may see another player's card, either on a shared phone or over the network.",
+      "Updates must tolerate slow connections, because the app is distributed as an APK.",
     ],
     decisions: [
       {
-        choice: "The server owns the online game",
-        why: "Rooms live in a Cloudflare Durable Object that deals the cards and counts the votes, so each client only receives what its player may see.",
+        choice: "Online game logic runs on the server",
+        why: "Each room is a Cloudflare Durable Object that deals the cards and counts the votes, so every client receives only what its player is allowed to see.",
       },
       {
         choice: "One set of rules for the app and the web",
-        why: "Android players and browser players share the same rooms, so nobody has to install anything to join.",
+        why: "Android and browser players share the same rooms, so nobody needs to install anything to join.",
       },
       {
-        choice: "In-app updates that resume",
-        why: "A download continues from the bytes already saved, and the file is checked against its SHA-256 before it is installed.",
+        choice: "Resumable in-app updates",
+        why: "Interrupted downloads continue where they stopped, and each file is verified with SHA-256 before it is installed.",
       },
       {
-        choice: "One suite for every package",
-        why: "The app, the server and the web run the same checks on every pull request.",
+        choice: "A single set of checks for every package",
+        why: "The app, the server and the web client are verified together on every pull request.",
       },
     ],
     built: [
       "Eight modes, 16 categories, optional roles and a time limit, with the rules explained inside the app.",
-      "Online rooms with secret votes, chat and open-mic voice, from the Android app or the web.",
-      "Eight themes and a set of original characters whose faces change with the game.",
-      "A reporting form in the app that opens an issue without putting any token on the phone.",
+      "Online rooms with secret voting, text chat and voice, available from the Android app and the web.",
+      "Eight visual themes and a set of original characters whose expressions change during the game.",
+      "In-app problem reports that create a GitHub issue without storing any credentials on the phone.",
     ],
   },
   {
     slug: "salon-manager",
     platform: "mobile",
     featured: 4,
-    title: "Salon Manager",
+    title: "Salon Manager — offline app for a real salon",
     summary:
-      "Offline-first mobile app that runs a beauty salon's income, expenses, clients and appointments on the phone, with no backend.",
+      "Mobile app to manage a beauty salon's income, expenses, clients and appointments, with all data stored on the phone.",
     period: "Sep 2026",
-    status: "Shipped · now gaining a client app and API",
+    status: "Delivered, with a client app and API in development",
     kind: "Client work · Mobile · Offline-first",
     stack: ["Flutter", "Dart", "sqflite", "Provider", "fl_chart", "PDF/CSV export"],
     repo: gh("gestion-salon"),
@@ -266,41 +266,41 @@ export const caseStudies: CaseStudy[] = [
     ],
     metrics: [
       { value: "100%", label: "offline" },
-      { value: "0", label: "servers to pay for" },
-      { value: "Real", label: "SQLite in tests, no DB mocks" },
+      { value: "0", label: "server costs" },
+      { value: "SQLite", label: "real database in tests, without mocks" },
       { value: "2", label: "platforms (Android, iOS)" },
     ],
     context:
-      "Built for a real, independent beauty salon. The owner needed to manage income, expenses and appointments and see whether the business was profitable, without paying for a server or depending on mobile data.",
+      "Developed for an independent beauty salon. The owner needed to manage income, expenses and appointments and see whether the business was profitable, without paying for a server or depending on mobile data.",
     constraints: [
-      "No backend and no running cost.",
-      "Must work without data for days.",
-      "Data loss is unacceptable: it is the business's only record.",
+      "No backend and no recurring costs.",
+      "It must work for days without a connection.",
+      "Data loss is unacceptable, because the app holds the business's only records.",
     ],
     decisions: [
       {
         choice: "SQLite on the device as the single source of truth",
-        why: "Zero infrastructure, instant reads and nothing to sync.",
+        why: "It requires no infrastructure or synchronization, and data loads instantly.",
       },
       {
-        choice: "UI → controllers → repositories → database, with Provider and no code generation",
-        why: "The simplest structure that keeps business logic out of widgets at this size.",
+        choice: "Layered architecture with Provider: interface, controllers, repositories and database",
+        why: "It is the simplest structure that keeps business logic out of the interface in an app of this size.",
       },
       {
         choice: "Repository tests against real in-memory SQLite (sqflite_common_ffi)",
-        why: "Tests catch real SQL and migration bugs that mocks would hide.",
+        why: "These tests catch SQL and migration errors that mocks would hide.",
       },
       {
         choice: "Validated JSON backup and restore",
-        why: "Restore checks format and version first and never touches existing data if the file is invalid.",
+        why: "The app checks the format and version first, and leaves existing data untouched if the file is invalid.",
       },
     ],
     built: [
-      "Income and expense capture with service catalog, suggested prices and payment methods.",
+      "Income and expense tracking with a service catalog, suggested prices and payment methods.",
       "Dashboard with balance by day, week, month and year, category breakdown and monthly trend.",
       "Clients with visit history, appointments with local reminders, daily cash closing and monthly goals.",
       "PDF and Excel-compatible CSV reports generated on the device.",
-      "Paged lists and covering indexes, so years of records open as fast as the first month.",
+      "Paginated lists and database indexes that keep the app fast as records grow.",
     ],
   },
 ];
@@ -311,8 +311,8 @@ export const teamProjects: TeamProject[] = [
     title: "Xilef",
     kind: "Web · Business management",
     summary:
-      "Point of sale and back office for small businesses: sales in several currencies, stock with reception reports, invoicing, cash counts and licenses that are checked offline.",
-    role: "Backend in NestJS and much of the React panel, as part of a team.",
+      "Point of sale and back office for small businesses: sales in several currencies, stock and goods-received reports, invoicing, cash counts and offline license validation.",
+    role: "I developed the NestJS backend and a large part of the React panel.",
     stack: ["NestJS", "MongoDB", "React 19", "TypeScript", "Material UI"],
     shots: [
       {
@@ -327,8 +327,8 @@ export const teamProjects: TeamProject[] = [
     title: "DIOR",
     kind: "Web · Operator panel",
     summary:
-      "Panel for the operator of a betting service: registers each round, works out the payouts in USD and CUP, keeps the history and sends the results over WhatsApp.",
-    role: "API and its connection with the panel, as part of a team.",
+      "Management panel for the operator of a betting service. It records each round, calculates payouts in USD and CUP, keeps the full history and sends results over WhatsApp.",
+    role: "I developed the API and its integration with the panel.",
     stack: ["Node.js", "Express", "PostgreSQL", "React 19", "Material UI"],
     shots: [
       {
@@ -340,10 +340,20 @@ export const teamProjects: TeamProject[] = [
   },
 ];
 
-/** What is moving on my branches right now (update when a branch merges). */
+/** What I am working on right now (update when a branch merges). */
 export const building: Building[] = [
-  { repo: "salon-saas", branch: "feat/m9-caja", title: "Cash register and closing (milestone 9)", note: "Go · React", slug: "salon-saas" },
-  { repo: "gestion-salon", branch: "feat/cliente-movil-api", title: "Client app and API sync", note: "Flutter", slug: "salon-manager" },
+  {
+    repo: "salon-saas",
+    title: "Offline synchronization for Salon SaaS",
+    note: "Changes made offline on two devices will be merged field by field instead of being discarded, using a synchronization library I wrote in Go.",
+    slug: "salon-saas",
+  },
+  {
+    repo: "gestion-salon",
+    title: "Client app for Salon Manager",
+    note: "A companion app and an API that will let clients book from their own phone.",
+    slug: "salon-manager",
+  },
 ];
 
 /** Projects in the requested language; Spanish falls back to English for anything untranslated. */
@@ -373,6 +383,6 @@ export function localizedProjects(lang: "en" | "es") {
       const { shotAlts, ...es } = teamProjectsEs[p.slug] ?? {};
       return { ...p, ...es, shots: p.shots.map((shot, i) => ({ ...shot, alt: shotAlts?.[i] ?? shot.alt })) };
     }),
-    building: building.map((b): Building => ({ ...b, title: buildingEs[b.repo] ?? b.title })),
+    building: building.map((b): Building => ({ ...b, ...buildingEs[b.repo] })),
   };
 }

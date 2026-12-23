@@ -17,6 +17,7 @@ npx astro check   # type and template diagnostics
 | --- | --- |
 | `src/data/profile.ts` | Name, headline, location, work authorization, education, languages |
 | `src/data/projects.ts` | Case studies (`/work/<slug>/`) and smaller projects |
+| `src/data/tones.ts` | Panel colour of each project, taken from its own interface, for both themes |
 | `src/data/stack.ts` | Technologies shown on the home page |
 | `src/data/cv.ts` | CV content in English (`/cv/`) and Spanish (`/cv/es/`) |
 
