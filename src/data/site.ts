@@ -6,9 +6,9 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  title: "Rafael Tanda — Full-Stack Software Engineer",
+  title: "Rafael Tanda — Junior Web & Mobile Developer",
   description:
-    "Full-stack software engineer: Go and TypeScript backends, React, Flutter and desktop apps shipped end to end for real clients, built AI-native with coding agents.",
+    "Junior web and mobile developer. Web apps with React and Go, mobile apps with Flutter, and software delivered to real clients.",
   url: "https://rafael-tanda.vercel.app",
   author: "Rafael Antonio Tanda Pretel",
 };

@@ -15,13 +15,14 @@ interface Props {
 const { study, next, lang } = Astro.props;
 const t = ui[lang].case;
 const [lead, ...gallery] = resolveShots(study.slug, study.shots);
-const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "phone");
+const phones = gallery.filter((s) => s.frame === "phone");
+const wide = gallery.filter((s) => s.frame !== "phone");
 ---
 
 <Base title={study.title} description={study.summary} lang={lang}>
   <article class="case">
     <header class="container case-head">
-      <a class="back mono" href={localePath(lang, "/") + "#work"}>{t.all}</a>
+      <a class="back" href={localePath(lang, "/") + "#work"}>← {t.all}</a>
       <p class="eyebrow">{study.kind}</p>
       <h1 class="case-title">{study.title}</h1>
       <p class="case-summary muted">{study.summary}</p>
@@ -75,22 +76,22 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
 
       <div class="case-main">
         <section class="block">
-          <h2 class="eyebrow">{t.context}</h2>
+          <h2 class="block-title">{t.context}</h2>
           <p class="lead">{study.context}</p>
         </section>
 
         <section class="block">
-          <h2 class="eyebrow">{t.constraints}</h2>
+          <h2 class="block-title">{t.constraints}</h2>
           <ul class="list">{study.constraints.map((c) => <li>{c}</li>)}</ul>
         </section>
 
         <section class="block">
-          <h2 class="eyebrow">{t.decisions}</h2>
+          <h2 class="block-title">{t.decisions}</h2>
           <ol class="decisions">
             {
               study.decisions.map((d, i) => (
                 <li>
-                  <span class="mono decision-index">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="decision-index">{i + 1}</span>
                   <div>
                     <h3>{d.choice}</h3>
                     <p class="muted">{d.why}</p>
@@ -102,7 +103,7 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
         </section>
 
         <section class="block">
-          <h2 class="eyebrow">{t.built}</h2>
+          <h2 class="block-title">{t.built}</h2>
           <ul class="list">{study.built.map((b) => <li>{b}</li>)}</ul>
           {study.note && <p class="note">{study.note}</p>}
         </section>
@@ -112,16 +113,17 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
     {
       gallery.length > 0 && (
         <section class="container gallery-section" aria-label={t.screens}>
-          <h2 class="eyebrow">{t.screens}</h2>
-          <div class:list={["gallery", { "gallery--phones": phoneGallery }]}>
-            {gallery.map((shot) => (
-              <DeviceShot
-                shot={shot}
-                sizes={phoneGallery ? "18rem" : "(min-width: 64rem) 30rem, 92vw"}
-                caption
-              />
-            ))}
-          </div>
+          <h2 class="block-title">{t.screens}</h2>
+          {phones.length > 0 && (
+            <div class="gallery gallery--phones">
+              {phones.map((shot) => <DeviceShot shot={shot} sizes="18rem" caption />)}
+            </div>
+          )}
+          {wide.length > 0 && (
+            <div class="gallery">
+              {wide.map((shot) => <DeviceShot shot={shot} sizes="(min-width: 64rem) 36rem, 92vw" caption />)}
+            </div>
+          )}
         </section>
       )
     }
@@ -148,10 +150,11 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
     margin-bottom: 1rem;
   }
   .case-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-size: clamp(2rem, 5vw, 3rem);
+    max-width: 22ch;
+  }
+  .block-title {
+    font-size: 1.25rem;
   }
   .case-summary {
     font-size: 1.1875rem;
@@ -163,7 +166,7 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
     margin-top: 2.5rem;
     padding: clamp(1.25rem, 5vw, 3.5rem);
     background: var(--panel);
-    border-radius: 16px;
+    border-radius: var(--radius);
   }
   .lead-panel :global(.device--browser),
   .lead-panel :global(.device--window),
@@ -179,7 +182,7 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
     list-style: none;
     background: var(--line);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .metrics li {
@@ -189,9 +192,8 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
     background: var(--bg);
   }
   .metrics strong {
-    font-family: var(--font-serif);
-    font-size: 1.875rem;
-    font-weight: 500;
+    font-size: 1.75rem;
+    font-weight: 700;
     line-height: 1.1;
   }
   .metrics span {
@@ -265,8 +267,8 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
   }
   .note {
     padding: 0.75rem 1rem;
-    background: var(--surface);
-    border-left: 2px solid var(--accent);
+    background: var(--panel);
+    border-radius: 10px;
     color: var(--muted);
     font-size: 0.9375rem;
   }
@@ -294,8 +296,9 @@ const phoneGallery = gallery.length > 0 && gallery.every((s) => s.frame === "pho
     border-top: 1px solid var(--line);
   }
   .next a {
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-size: clamp(1.375rem, 3.5vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 </style>

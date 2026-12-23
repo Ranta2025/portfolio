@@ -14,11 +14,14 @@ export interface CaseStudyEs {
   decisions: Decision[];
   built: string[];
   note?: string;
+  /** Same order as `shots` in projects.ts. */
+  shotAlts?: string[];
 }
 
 export const caseStudiesEs: Record<string, CaseStudyEs> = {
   "salon-saas": {
     title: "Salón SaaS — plataforma multi-tenant para salones",
+    shotAlts: ["Página pública de un salón de prueba, donde se reserva", "Panel del dueño con el resumen del día"],
     summary:
       "Un SaaS multi-tenant donde cada salón tiene su espacio aislado: agenda de turnos, clientes, servicios, punto de venta y cierre de caja, notificaciones en tiempo real y una PWA offline-first para el mostrador.",
     period: "Nov 2026 — hoy",
@@ -104,6 +107,7 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
   },
   chatapp: {
     title: "ChatApp — mensajería en tiempo real",
+    shotAlts: ["ChatApp en el escritorio: lista de chats y una conversación abierta", "ChatApp en el escritorio: chat de grupo", "ChatApp instalada en un teléfono"],
     summary:
       "Una plataforma completa de mensajería en tiempo real: backend en Go, PWA en React 19 que sigue funcionando offline, siete servicios en Docker.",
     period: "Ene 2026 — Oct 2026",
@@ -152,8 +156,59 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Tests unitarios y de integración en Go con build tags, y e2e con Playwright de login, grupos con multimedia, envío offline y Web Push, todo en GitHub Actions.",
     ],
   },
+  "el-impostor": {
+    title: "El Impostor",
+    summary:
+      "Un juego de palabras para Android: se juega sin internet pasando un solo teléfono, u online desde la app y el navegador, con salas, chat y voz.",
+    period: "Dic 2026",
+    status: "Publicado · versión 0.4",
+    kind: "App móvil · Juego · Online",
+    metricLabels: ["modos de juego", "jugadores por partida", "clientes en las mismas salas: app y web", "cuentas para poder jugar"],
+    context:
+      "Un juego para una mesa llena de amigos. Todos reciben la misma palabra secreta menos los impostores, y el grupo tiene que encontrarlos hablando. Tenía que funcionar sin ninguna conexión y, después, también con amigos que están en otro lugar.",
+    constraints: [
+      "La partida en persona tiene que funcionar sin internet, cuentas ni pagos.",
+      "Nadie puede ver la carta de otro, ni en el teléfono compartido ni por la red.",
+      "Las actualizaciones tienen que aguantar conexiones lentas, porque la app se distribuye como APK.",
+    ],
+    decisions: [
+      {
+        choice: "El servidor lleva la partida online",
+        why: "Las salas viven en un Durable Object de Cloudflare que reparte las cartas y cuenta los votos, así cada cliente recibe solo lo que su jugador puede ver.",
+      },
+      {
+        choice: "Las mismas reglas para la app y la web",
+        why: "Quien juega en Android y quien juega en el navegador comparten sala, así nadie tiene que instalar nada para entrar.",
+      },
+      {
+        choice: "Actualizaciones dentro de la app que se reanudan",
+        why: "La descarga sigue desde lo que ya se guardó, y el archivo se compara con su SHA-256 antes de instalarlo.",
+      },
+      { choice: "Una sola suite para todos los paquetes", why: "La app, el servidor y la web pasan las mismas revisiones en cada pull request." },
+    ],
+    built: [
+      "Ocho modos, 16 categorías, roles opcionales y límite de tiempo, con las reglas explicadas dentro de la app.",
+      "Salas online con votos secretos, chat y voz, desde la app de Android o la web.",
+      "Ocho temas y un grupo de personajes originales que cambian de cara según la partida.",
+      "Un formulario de reportes que abre un issue sin guardar ningún token en el teléfono.",
+    ],
+    shotAlts: [
+      "Ronda de pistas: a quién le toca y cuánto tiempo queda",
+      "Inicio: jugadores, modo y categorías",
+      "Votación para encontrar al impostor",
+      "Fin de la ronda con los puntos",
+      "Versión web: crear una sala o entrar con un código",
+    ],
+  },
   "salon-manager": {
     title: "Gestión de Salón",
+    shotAlts: [
+      "Inicio con el balance del mes y los gráficos",
+      "Ingresos y gastos con filtros y totales",
+      "Agenda de citas",
+      "Clientes con su historial de visitas",
+      "Reportes con filtros y exportación",
+    ],
     summary:
       "App móvil offline-first que lleva los ingresos, gastos, clientes y turnos de un salón de belleza en el teléfono, sin backend.",
     period: "Sep 2026",
@@ -187,6 +242,7 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Panel con balance por día, semana, mes y año, desglose por categoría y tendencia mensual.",
       "Clientes con historial de visitas, turnos con recordatorios locales, cierre de caja diario y metas mensuales.",
       "Reportes en PDF y CSV compatible con Excel generados en el dispositivo.",
+      "Listas por partes e índices en la base, para que años de registros abran tan rápido como el primer mes.",
     ],
   },
   "salary-fund": {
@@ -276,10 +332,13 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
 };
 
 export const sideProjectsEs: Record<string, { title?: string; summary: string; status?: string }> = {
-  "Salon Manager": {
-    title: "Gestión de Salón",
-    summary: "App Flutter offline para un salón: ingresos y gastos, clientes, turnos con recordatorios y reportes. Ahora suma una app para clientes y una API.",
-    status: "En evolución · app cliente + API",
+  "OrtoSim CUBA": {
+    summary: "Mi tesis de grado: un juego sin conexión que enseña a examinar el hombro en teléfonos Android de gama baja.",
+    status: "Tesis",
+  },
+  "MiPyme OS": {
+    summary: "Sistema de gestión para MiPyMEs cubanas. La base está lista y el primer módulo, catálogo y kardex, está en marcha.",
+    status: "En desarrollo",
   },
   "Salary Fund Distribution": {
     title: "Distribución del Fondo de Salario",
@@ -289,10 +348,20 @@ export const sideProjectsEs: Record<string, { title?: string; summary: string; s
   "Lenier Impresiones": { summary: "Sitio web para una imprenta, hecho y entregado para un cliente real y publicado en Vercel.", status: "Cliente real" },
   "Matemática III": { summary: "Sitio para preparar el examen: teoría paso a paso, ejemplos resueltos y 185 ejercicios autocorregibles." },
   "Powerball Oracle": { summary: "Analizador de tendencias de lotería que pide a modelos LLM gratuitos justificar cada número. Patrones, no promesas." },
-  "XILEF licensing": {
-    title: "Licencias XILEF",
-    summary: "Sistema de licencias offline para un producto comercial que estoy construyendo. Licencias firmadas con Ed25519 atadas a la máquina del cliente, números de secuencia monótonos para renovar y revocar, y cada artefacto se autoverifica antes de escribirse.",
-    status: "Producto en desarrollo",
+};
+
+export const teamProjectsEs: Record<string, { kind: string; summary: string; role: string }> = {
+  xilef: {
+    kind: "Web · Gestión de negocios",
+    summary:
+      "Punto de venta y administración para negocios pequeños: ventas en varias monedas, inventario con informes de recepción, facturación, cuadre de caja y licencias que se comprueban sin conexión.",
+    role: "Backend en NestJS y buena parte del panel en React, en equipo.",
+  },
+  dior: {
+    kind: "Web · Panel de operador",
+    summary:
+      "Panel para el operador de un servicio de apuestas: registra cada ronda, calcula los pagos en USD y CUP, guarda el historial y envía los resultados por WhatsApp.",
+    role: "API y su conexión con el panel, en equipo.",
   },
 };
 

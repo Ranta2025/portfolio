@@ -1,4 +1,4 @@
-import { buildingEs, caseStudiesEs, sideProjectsEs } from "./projects.es";
+import { buildingEs, caseStudiesEs, sideProjectsEs, teamProjectsEs } from "./projects.es";
 
 export interface Decision {
   choice: string;
@@ -38,8 +38,9 @@ export interface CaseStudy {
   decisions: Decision[];
   built: string[];
   note?: string;
-  /** Shown as a card in "Selected work" on the home page. */
-  featured?: boolean;
+  platform: "web" | "mobile" | "desktop";
+  /** Shown in "Selected work" on the home page, in this order. */
+  featured?: number;
 }
 
 export interface SideProject {
@@ -51,6 +52,17 @@ export interface SideProject {
   live?: string;
   /** Case-study page for this project, when it has one. */
   slug?: string;
+}
+
+/** Work done with other people: shown with a description and no link to the code. */
+export interface TeamProject {
+  slug: string;
+  title: string;
+  kind: string;
+  summary: string;
+  role: string;
+  stack: string[];
+  shots: Shot[];
 }
 
 export interface Building {
@@ -66,7 +78,8 @@ const privateRepo: Repo = { private: true };
 export const caseStudies: CaseStudy[] = [
   {
     slug: "salon-saas",
-    featured: true,
+    platform: "web",
+    featured: 3,
     title: "Salon SaaS — multi-tenant platform for salons",
     summary:
       "A multi-tenant SaaS where every salon gets an isolated space: bookings, clients, services, point of sale and cash closing, realtime notifications and an offline-first PWA for the front desk.",
@@ -76,7 +89,10 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Go", "React", "PostgreSQL 16", "PWA", "WebSockets", "Docker", "Cloudflare Pages", "Render"],
     repo: gh("salon-saas"),
     live: "https://salon-saas-5p9.pages.dev",
-    shots: [],
+    shots: [
+      { file: "landing.png", alt: "Public page of a demo salon, where clients book", frame: "phone" },
+      { file: "panel.png", alt: "Owner panel with the summary of the day", frame: "phone" },
+    ],
     metrics: [
       { value: "1", label: "Go package per feature, hexagonal inside" },
       { value: "409", label: "not two rows: overlaps blocked by the database" },
@@ -118,7 +134,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "mipyme-os",
-    featured: true,
+    platform: "web",
     title: "MiPyme OS — management system for Cuban small businesses",
     summary:
       "One system to run a Cuban MiPyME: inventory with kardex, a point of sale that keeps selling offline, purchasing, multi-currency treasury, payroll, assets, accounting and tax compliance.",
@@ -166,7 +182,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "chatapp",
-    featured: true,
+    platform: "web",
+    featured: 1,
     title: "ChatApp — real-time messaging",
     summary:
       "A complete real-time messaging platform: Go backend, React 19 PWA that keeps working offline, seven Docker services.",
@@ -229,7 +246,67 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "el-impostor",
+    platform: "mobile",
+    featured: 2,
+    title: "El Impostor",
+    summary:
+      "A party word game for Android: play offline by passing one phone around, or online from the app and the browser with rooms, chat and voice.",
+    period: "Dec 2026",
+    status: "Published · version 0.4",
+    kind: "Mobile app · Game · Online",
+    stack: ["Flutter", "Dart", "TypeScript", "React 19", "PWA", "WebSockets", "WebRTC", "Cloudflare Workers"],
+    repo: gh("el-impostor"),
+    live: "https://importor.vercel.app",
+    shots: [
+      { file: "pistas.png", alt: "Clue round: whose turn it is and the time left", frame: "phone" },
+      { file: "inicio.png", alt: "Home: players, mode and categories", frame: "phone" },
+      { file: "votar.png", alt: "Vote for the impostor", frame: "phone" },
+      { file: "fin.png", alt: "End of the round with the scores", frame: "phone" },
+      { file: "web.png", alt: "Web version: create a room or join with a code", frame: "browser" },
+    ],
+    metrics: [
+      { value: "8", label: "game modes" },
+      { value: "3–20", label: "players per game" },
+      { value: "2", label: "clients on the same rooms: app and web" },
+      { value: "0", label: "accounts needed to play" },
+    ],
+    context:
+      "A game for a table full of friends. Everybody gets the same secret word except the impostors, and the group has to find them by talking. It had to work with no connection at all, and later also with friends who are somewhere else.",
+    constraints: [
+      "The in-person game must work with no internet, accounts or payments.",
+      "Nobody may see another player's card, on the shared phone or over the network.",
+      "Updates have to survive slow connections, because the app is distributed as an APK.",
+    ],
+    decisions: [
+      {
+        choice: "The server owns the online game",
+        why: "Rooms live in a Cloudflare Durable Object that deals the cards and counts the votes, so each client only receives what its player may see.",
+      },
+      {
+        choice: "One set of rules for the app and the web",
+        why: "Android players and browser players share the same rooms, so nobody has to install anything to join.",
+      },
+      {
+        choice: "In-app updates that resume",
+        why: "A download continues from the bytes already saved, and the file is checked against its SHA-256 before it is installed.",
+      },
+      {
+        choice: "One suite for every package",
+        why: "The app, the server and the web run the same checks on every pull request.",
+      },
+    ],
+    built: [
+      "Eight modes, 16 categories, optional roles and a time limit, with the rules explained inside the app.",
+      "Online rooms with secret votes, chat and open-mic voice, from the Android app or the web.",
+      "Eight themes and a set of original characters whose faces change with the game.",
+      "A reporting form in the app that opens an issue without putting any token on the phone.",
+    ],
+  },
+  {
     slug: "salon-manager",
+    platform: "mobile",
+    featured: 4,
     title: "Salon Manager",
     summary:
       "Offline-first mobile app that runs a beauty salon's income, expenses, clients and appointments on the phone, with no backend.",
@@ -240,6 +317,7 @@ export const caseStudies: CaseStudy[] = [
     repo: gh("gestion-salon"),
     shots: [
       { file: "salon-dashboard.png", alt: "Dashboard with monthly balance and charts", frame: "phone" },
+      { file: "salon-movements.png", alt: "Income and expenses with filters and totals", frame: "phone" },
       { file: "salon-appointments.png", alt: "Appointments agenda", frame: "phone" },
       { file: "salon-clients.png", alt: "Client list with visit history", frame: "phone" },
       { file: "salon-reports.png", alt: "Reports with filters and export", frame: "phone" },
@@ -280,10 +358,12 @@ export const caseStudies: CaseStudy[] = [
       "Dashboard with balance by day, week, month and year, category breakdown and monthly trend.",
       "Clients with visit history, appointments with local reminders, daily cash closing and monthly goals.",
       "PDF and Excel-compatible CSV reports generated on the device.",
+      "Paged lists and covering indexes, so years of records open as fast as the first month.",
     ],
   },
   {
     slug: "salary-fund",
+    platform: "desktop",
     title: "Salary Fund Distribution",
     summary:
       "Offline desktop app that distributes a public unit's unexecuted salary fund under Cuba's Acuerdo 10199/2025 — reconciled to the cent.",
@@ -335,7 +415,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ortosim",
-    featured: true,
+    platform: "mobile",
     title: "OrtoSim CUBA: Shoulder",
     summary:
       "Offline serious game that teaches shoulder orthopedics on low-end Android phones, built entirely with open-source tools.",
@@ -398,12 +478,20 @@ export const caseStudies: CaseStudy[] = [
 
 export const sideProjects: SideProject[] = [
   {
-    title: "Salon Manager",
-    summary: "Offline Flutter app for a hair salon: income and expenses, clients, appointments with reminders and reports. Now gaining a client app and an API.",
-    stack: ["Flutter", "Dart", "sqflite"],
-    repo: gh("gestion-salon"),
-    status: "Evolving · client app + API",
-    slug: "salon-manager",
+    title: "OrtoSim CUBA",
+    summary: "My undergraduate thesis: an offline game that teaches shoulder examination on low-end Android phones.",
+    stack: ["Godot 4", "GDScript", "PocketBase"],
+    repo: privateRepo,
+    status: "Thesis",
+    slug: "ortosim",
+  },
+  {
+    title: "MiPyme OS",
+    summary: "Management system for Cuban small businesses. The foundation is ready and the first module, catalog and kardex, is under way.",
+    stack: ["NestJS", "React 19", "PostgreSQL"],
+    repo: gh("mipyme-os"),
+    status: "In development",
+    slug: "mipyme-os",
   },
   {
     title: "Salary Fund Distribution",
@@ -438,13 +526,28 @@ export const sideProjects: SideProject[] = [
     repo: gh("powerball-oracle"),
     live: "https://ranta2025.github.io/powerball-oracle/",
   },
+];
+
+export const teamProjects: TeamProject[] = [
   {
-    title: "XILEF licensing",
+    slug: "xilef",
+    title: "Xilef",
+    kind: "Web · Business management",
     summary:
-      "Offline license system for a commercial product I'm building. Ed25519-signed licenses bound to the customer's machine, monotonic sequence numbers for renewal and revocation, and every artifact self-verified before it is written.",
-    stack: ["TypeScript", "Node.js", "Ed25519"],
-    repo: privateRepo,
-    status: "Product in development",
+      "Point of sale and back office for small businesses: sales in several currencies, stock with reception reports, invoicing, cash counts and licenses that are checked offline.",
+    role: "Backend in NestJS and much of the React panel, as part of a team.",
+    stack: ["NestJS", "MongoDB", "React 19", "TypeScript", "Material UI"],
+    shots: [],
+  },
+  {
+    slug: "dior",
+    title: "DIOR",
+    kind: "Web · Operator panel",
+    summary:
+      "Panel for the operator of a betting service: registers each round, works out the payouts in USD and CUP, keeps the history and sends the results over WhatsApp.",
+    role: "API and its connection with the panel, as part of a team.",
+    stack: ["Node.js", "Express", "PostgreSQL", "React 19", "Material UI"],
+    shots: [],
   },
 ];
 
@@ -457,7 +560,7 @@ export const building: Building[] = [
 
 /** Projects in the requested language; Spanish falls back to English for anything untranslated. */
 export function localizedProjects(lang: "en" | "es") {
-  if (lang === "en") return { caseStudies, sideProjects, building };
+  if (lang === "en") return { caseStudies, sideProjects, teamProjects, building };
   return {
     caseStudies: caseStudies.map((study): CaseStudy => {
       const es = caseStudiesEs[study.slug];
@@ -475,12 +578,14 @@ export function localizedProjects(lang: "en" | "es") {
         decisions: es.decisions,
         built: es.built,
         note: es.note ?? study.note,
+        shots: study.shots.map((shot, i) => ({ ...shot, alt: es.shotAlts?.[i] ?? shot.alt })),
       };
     }),
     sideProjects: sideProjects.map((p): SideProject => {
       const es = sideProjectsEs[p.title];
       return es ? { ...p, title: es.title ?? p.title, summary: es.summary, status: es.status ?? p.status } : p;
     }),
+    teamProjects: teamProjects.map((p): TeamProject => ({ ...p, ...teamProjectsEs[p.slug] })),
     building: building.map((b): Building => ({ ...b, title: buildingEs[b.repo] ?? b.title })),
   };
 }

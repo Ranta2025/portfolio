@@ -22,7 +22,7 @@ const entryGroups = [
 <Base title="CV" description={`${profile.name} — ${c.role}`} bare lang={lang}>
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap"
   />
   <div class="toolbar">
     <a href="/">← {siteHost}</a>
@@ -112,7 +112,7 @@ const entryGroups = [
 
 <style>
   :global(body) {
-    background: var(--surface);
+    background: var(--panel);
   }
   .toolbar {
     display: flex;
@@ -137,6 +137,7 @@ const entryGroups = [
     /* The printed CV keeps a proportional typeface so it fits on one A4 page. */
     --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-serif: "Newsreader", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     font-family: var(--font-sans);
     width: min(210mm, 100% - 2rem);
     margin: 0 auto 2rem;
