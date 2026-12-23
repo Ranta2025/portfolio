@@ -66,45 +66,6 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Despliegue gratuito documentado, trampas incluidas.",
     ],
   },
-  "mipyme-os": {
-    title: "MiPyme OS — gestión integral para MiPyMEs cubanas",
-    summary:
-      "Un sistema para llevar una MiPyME cubana: inventario con kardex, un punto de venta que sigue vendiendo sin internet, compras, tesorería multimoneda, nómina, activos, contabilidad y cumplimiento fiscal.",
-    period: "Nov 2026 — hoy",
-    status: "En desarrollo · fase 1",
-    kind: "Software de gestión · Backend · Monorepo",
-    metricLabels: ["commits en unidades revisables", "capas con reglas de importación verificadas", "comando para levantar todo el sistema"],
-    context:
-      "Las empresas privadas en Cuba manejan varias monedas, reportes estrictos e internet poco fiable. El proyecto parte de una investigación sobre registros y obligaciones fiscales en Cuba y la convierte en un producto modular.",
-    constraints: [
-      "El punto de venta tiene que seguir vendiendo sin internet.",
-      "Varias monedas conviven en la misma caja.",
-      "Los módulos tienen que crecer sin volverse una maraña de imports.",
-    ],
-    decisions: [
-      {
-        choice: "Monolito modular hexagonal, ordenado por funcionalidad",
-        why: "Un solo despliegue, pero cada funcionalidad expone solo su index.ts; domain y application nunca importan NestJS, HTTP ni el ORM.",
-      },
-      {
-        choice: "Reglas de arquitectura que se prueban a sí mismas",
-        why: "dependency-cruiser revisa los límites, y un segundo chequeo escribe un caso roto por regla para probar que cada regla de verdad rechaza su violación.",
-      },
-      {
-        choice: "Paquete de contratos compartido entre API y web",
-        why: "Los tipos de la API se escriben una vez y el panel no puede desfasarse.",
-      },
-      {
-        choice: "Migraciones como paso aparte de Compose",
-        why: "La API espera a que migrate termine bien, así que nunca atiende con un esquema sin migrar.",
-      },
-    ],
-    built: [
-      "Investigación sobre registros y obligaciones en Cuba, y el plan de módulos.",
-      "Base: sistema en Docker Compose con base de datos, API, panel y respaldos, con sondas de salud en cada servicio.",
-      "Fase 1 en curso: catálogo de productos y kardex.",
-    ],
-  },
   chatapp: {
     title: "ChatApp — mensajería en tiempo real",
     shotAlts: ["ChatApp en el escritorio: lista de chats y una conversación abierta", "ChatApp en el escritorio: chat de grupo", "ChatApp instalada en un teléfono"],
@@ -264,6 +225,5 @@ export const teamProjectsEs: Record<string, { kind: string; summary: string; rol
 
 export const buildingEs: Record<string, string> = {
   "salon-saas": "Caja y cierre de caja (hito 9)",
-  "mipyme-os": "Catálogo de productos y kardex",
   "gestion-salon": "App para clientes y sincronización con la API",
 };

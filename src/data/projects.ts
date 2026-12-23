@@ -123,54 +123,6 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: "mipyme-os",
-    platform: "web",
-    title: "MiPyme OS — management system for Cuban small businesses",
-    summary:
-      "One system to run a Cuban MiPyME: inventory with kardex, a point of sale that keeps selling offline, purchasing, multi-currency treasury, payroll, assets, accounting and tax compliance.",
-    period: "Nov 2026 — present",
-    status: "In development · phase 1",
-    kind: "Business software · Backend · Monorepo",
-    stack: ["NestJS", "TypeScript", "React 19", "Vite", "Tailwind CSS 4", "PostgreSQL 18", "Drizzle", "Docker Compose"],
-    repo: gh("mipyme-os"),
-    shots: [],
-    metrics: [
-      { value: "210+", label: "commits in reviewable units" },
-      { value: "3", label: "layers with enforced import rules" },
-      { value: "1", label: "command to run the whole stack" },
-    ],
-    context:
-      "Private businesses in Cuba juggle several currencies, strict reporting and unreliable internet. The project starts from research on Cuban registration and tax obligations and turns it into a modular product.",
-    constraints: [
-      "The point of sale must keep selling without internet.",
-      "Several currencies coexist in the same cash register.",
-      "Modules must grow without turning into a tangle of imports.",
-    ],
-    decisions: [
-      {
-        choice: "Modular hexagonal monolith organized by feature",
-        why: "One deployable, but each feature only exposes its index.ts; domain and application never import NestJS, HTTP or the ORM.",
-      },
-      {
-        choice: "Architecture rules that test themselves",
-        why: "dependency-cruiser checks the boundaries, and a second check writes one broken fixture per rule to prove each rule really rejects its violation.",
-      },
-      {
-        choice: "Shared contracts package between API and web",
-        why: "The API types are written once and the panel cannot drift from them.",
-      },
-      {
-        choice: "Migrations as a separate Compose step",
-        why: "The API waits for migrate to finish successfully, so it never serves against an unmigrated schema.",
-      },
-    ],
-    built: [
-      "Research document on Cuban registries and obligations, and the module plan.",
-      "Foundation: Docker Compose stack with database, API, panel and backups, health probes on every service.",
-      "Phase 1 in progress: product catalog and kardex.",
-    ],
-  },
-  {
     slug: "chatapp",
     platform: "web",
     featured: 1,
@@ -379,7 +331,6 @@ export const teamProjects: TeamProject[] = [
 /** What is moving on my branches right now (update when a branch merges). */
 export const building: Building[] = [
   { repo: "salon-saas", branch: "feat/m9-caja", title: "Cash register and closing (milestone 9)", note: "Go · React", slug: "salon-saas" },
-  { repo: "mipyme-os", branch: "feat/phase-1-catalog", title: "Product catalog and kardex", note: "NestJS · React", slug: "mipyme-os" },
   { repo: "gestion-salon", branch: "feat/cliente-movil-api", title: "Client app and API sync", note: "Flutter", slug: "salon-manager" },
 ];
 

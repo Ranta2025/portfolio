@@ -95,15 +95,6 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
-        title: "MiPyme OS — management system for Cuban small businesses",
-        period: "Nov 2026 – present",
-        stack: "NestJS, React 19, PostgreSQL 18, Docker Compose",
-        repo: repo("mipyme-os"),
-        bullets: [
-          "Modular hexagonal monolith with self-testing architecture rules (dependency-cruiser), shared API contracts and a one-command Compose stack; phase 1: catalog and kardex.",
-        ],
-      },
-      {
         title: "ChatApp — real-time messaging platform",
         period: "Jan 2026 – Oct 2026",
         stack: "Go, Gin, React 19, PostgreSQL, Redis, MinIO, WebSockets, Docker, Playwright",
@@ -187,15 +178,6 @@ export const cv: Record<Lang, CvContent> = {
         repo: repo("salon-saas"),
         bullets: [
           "Backend en Go hexagonal por funcionalidad; aislamiento por salon_id (403/404 sin filtrar existencia) y sin reservas dobles gracias a restricciones EXCLUDE de Postgres; demo pública en vivo.",
-        ],
-      },
-      {
-        title: "MiPyme OS — gestión integral para MiPyMEs cubanas",
-        period: "nov 2026 – actualidad",
-        stack: "NestJS, React 19, PostgreSQL 18, Docker Compose",
-        repo: repo("mipyme-os"),
-        bullets: [
-          "Monolito modular hexagonal con reglas de arquitectura que se autoverifican (dependency-cruiser), contratos de API compartidos y todo el sistema en un comando con Compose; fase 1: catálogo y kardex.",
         ],
       },
       {
