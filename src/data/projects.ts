@@ -314,7 +314,13 @@ export const teamProjects: TeamProject[] = [
       "Point of sale and back office for small businesses: sales in several currencies, stock with reception reports, invoicing, cash counts and licenses that are checked offline.",
     role: "Backend in NestJS and much of the React panel, as part of a team.",
     stack: ["NestJS", "MongoDB", "React 19", "TypeScript", "Material UI"],
-    shots: [],
+    shots: [
+      {
+        file: "dashboard.png",
+        alt: "Xilef dashboard with sample data: balance, income, expenses and stock, plus a chart of income against expenses over six months",
+        frame: "browser",
+      },
+    ],
   },
   {
     slug: "dior",
@@ -324,7 +330,13 @@ export const teamProjects: TeamProject[] = [
       "Panel for the operator of a betting service: registers each round, works out the payouts in USD and CUP, keeps the history and sends the results over WhatsApp.",
     role: "API and its connection with the panel, as part of a team.",
     stack: ["Node.js", "Express", "PostgreSQL", "React 19", "Material UI"],
-    shots: [],
+    shots: [
+      {
+        file: "history.png",
+        alt: "DIOR operator panel with sample data: history of rounds with filters by region and currency, and the bank total with a chart by winner",
+        frame: "browser",
+      },
+    ],
   },
 ];
 
@@ -357,7 +369,10 @@ export function localizedProjects(lang: "en" | "es") {
         shots: study.shots.map((shot, i) => ({ ...shot, alt: es.shotAlts?.[i] ?? shot.alt })),
       };
     }),
-    teamProjects: teamProjects.map((p): TeamProject => ({ ...p, ...teamProjectsEs[p.slug] })),
+    teamProjects: teamProjects.map((p): TeamProject => {
+      const { shotAlts, ...es } = teamProjectsEs[p.slug] ?? {};
+      return { ...p, ...es, shots: p.shots.map((shot, i) => ({ ...shot, alt: shotAlts?.[i] ?? shot.alt })) };
+    }),
     building: building.map((b): Building => ({ ...b, title: buildingEs[b.repo] ?? b.title })),
   };
 }

@@ -208,18 +208,20 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
   },
 };
 
-export const teamProjectsEs: Record<string, { kind: string; summary: string; role: string }> = {
+export const teamProjectsEs: Record<string, { kind: string; summary: string; role: string; shotAlts?: string[] }> = {
   xilef: {
     kind: "Web · Gestión de negocios",
     summary:
       "Punto de venta y administración para negocios pequeños: ventas en varias monedas, inventario con informes de recepción, facturación, cuadre de caja y licencias que se comprueban sin conexión.",
     role: "Backend en NestJS y buena parte del panel en React, en equipo.",
+    shotAlts: ["Panel de Xilef con datos de ejemplo: balance, ingresos, gastos y existencias, y un gráfico de ingresos y gastos de seis meses"],
   },
   dior: {
     kind: "Web · Panel de operador",
     summary:
       "Panel para el operador de un servicio de apuestas: registra cada ronda, calcula los pagos en USD y CUP, guarda el historial y envía los resultados por WhatsApp.",
     role: "API y su conexión con el panel, en equipo.",
+    shotAlts: ["Panel de operador de DIOR con datos de ejemplo: historial de rondas con filtros por región y moneda, y el total del banco con un gráfico por ganador"],
   },
 };
 
