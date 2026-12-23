@@ -1,5 +1,5 @@
-// Spanish copy of the project texts. Keys are slugs (case studies), titles (side projects)
-// or repo names (building). Anything missing here falls back to the English text.
+// Spanish copy of the project texts. Keys are slugs (case studies), or
+// repo names (building). Anything missing here falls back to the English text.
 import type { Decision } from "./projects";
 
 export interface CaseStudyEs {
@@ -245,109 +245,6 @@ export const caseStudiesEs: Record<string, CaseStudyEs> = {
       "Listas por partes e índices en la base, para que años de registros abran tan rápido como el primer mes.",
     ],
   },
-  "salary-fund": {
-    title: "Distribución del Fondo de Salario",
-    summary:
-      "App de escritorio offline que distribuye el fondo de salario no ejecutado de una unidad presupuestada según el Acuerdo 10199/2025, cuadrada al centavo.",
-    period: "Oct 2026",
-    status: "Completa",
-    kind: "Cliente real · Escritorio · Finanzas",
-    metricLabels: ["tests con pytest", "desfase por redondeo", "carpeta para instalar", "indicadores ponderados"],
-    context:
-      "El Acuerdo 10199 (Gaceta Oficial, ago 2025) permite a las unidades presupuestadas usar el fondo de salario no ejecutado como estímulo, pero no fija los criterios de distribución: cada unidad aprueba los suyos. Recursos humanos hacía las cuentas a mano.",
-    constraints: [
-      "Offline, en PCs de oficina, para usuarios no técnicos.",
-      "Los criterios cambian de una unidad a otra.",
-      "El dinero tiene que cuadrar exacto y cada número tiene que poder auditarse.",
-    ],
-    decisions: [
-      {
-        choice: "Pesos y escalas configurables en lugar de reglas fijas",
-        why: "Los valores por defecto siguen el documento de referencia (25 / 40 / 20 / 15), pero cada unidad puede ajustarlos a su reglamento.",
-      },
-      { choice: "Redondeo al centavo por mayores restos", why: "Los montos por trabajador siempre suman exactamente lo que se distribuye." },
-      {
-        choice: "Paquetes separados para dominio, persistencia, importadores, exportación e interfaz",
-        why: "El cálculo se prueba solo, sin abrir una ventana.",
-      },
-      {
-        choice: "Build de PyInstaller en una carpeta con un flag --selftest",
-        why: "Nada que instalar en la PC destino, y el ejecutable demuestra que arranca.",
-      },
-    ],
-    built: [
-      "Áreas, cargos y trabajadores, editables en la app o importados desde Excel/CSV.",
-      "Asignación por área según plazas vacantes × salario × meses no ejecutados, y luego coeficientes individuales a partir de cuatro indicadores.",
-      "Reporte en Excel con montos por área, coeficientes, prenómina y los parámetros usados, listo para imprimir.",
-    ],
-  },
-  ortosim: {
-    title: "OrtoSim CUBA: Hombro",
-    summary:
-      "Juego serio offline que enseña ortopedia del hombro en teléfonos Android de gama baja, hecho completamente con herramientas de código abierto.",
-    period: "Oct 2026 — hoy",
-    status: "Tesis de grado · prototipo en desarrollo",
-    kind: "Tesis · Móvil · Motor de juegos",
-    metricLabels: ["archivos de tests (GUT)", "presupuesto del APK", "RAM del dispositivo objetivo", "tipos de pasos de caso"],
-    context:
-      "Mi tesis de grado. Una maestría en medicina diseñó un juego para entrenar a estudiantes en el examen y diagnóstico del hombro, y yo convertí ese documento de diseño en software. Los estudiantes usan teléfonos Android de gama baja en Cuba, donde los datos son escasos y caros y las tiendas de apps no son una opción.",
-    constraints: [
-      "Android 7.0+, OpenGL ES 3.0, 2 GB de RAM, fijo a 30 FPS.",
-      "Totalmente usable offline; la red es solo para actualizaciones y sincronización opcional.",
-      "Sin Play Store: distribución por APK y un servidor de actualizaciones propio.",
-      "Las sanciones de EE. UU. bloquean herramientas como Unity en Cuba, así que solo software libre sin activación de cuenta.",
-      "Los médicos tienen que poder agregar casos nuevos sin escribir código.",
-    ],
-    decisions: [
-      { choice: "Godot 4 con el renderer Compatibility", why: "Código abierto, sin activación de cuenta, y su renderer GLES3 corre en los teléfonos objetivo." },
-      {
-        choice: "Motor de casos guiado por datos",
-        why: "Un caso clínico es un documento JSON de pasos tipados validado con JSON Schema, así que el contenido crece sin tocar código.",
-      },
-      {
-        choice: "Arquitectura hexagonal dentro de Godot",
-        why: "El dominio es GDScript puro detrás de puertos (ContentRepository, ProgressStore, EventLog, SyncGateway, Clock). Se prueba con GUT sin abrir una escena, con reloj y azar inyectados para que sea determinista.",
-      },
-      {
-        choice: "Paquetes de contenido .pck versionados con un manifiesto SHA-256",
-        why: "Las actualizaciones de contenido llegan sin reinstalar el APK, y la integridad se verifica al descargar.",
-      },
-      {
-        choice: "PocketBase para sincronización, ranking y telemetría de investigación",
-        why: "Un solo binario propio. Los eventos se encolan localmente en JSONL y se sincronizan cuando aparece conexión.",
-      },
-      {
-        choice: "Presupuestos de rendimiento estrictos",
-        why: "< 50k triángulos para el modelo del hombro con LOD, texturas ETC2 ≤ 1024 px, < 100 draw calls por frame: medidos, no supuestos.",
-      },
-    ],
-    built: [
-      "Biblioteca de anatomía 3D interactiva con capas que se activan (huesos, músculos, nervios, bursas), procesada desde Z-Anatomy con Blender sin interfaz en Docker.",
-      "Motor de casos con 12 tipos de pasos: anamnesis, palpación sobre el modelo 3D, pruebas especiales guiadas por ángulos articulares, ranking diferencial, línea de tratamiento y más.",
-      "Gamificación configurable, incluida la calibración de confianza antes de cada diagnóstico.",
-      "Un contrato de nombres entre los modelos 3D y el código (bone_, muscle_, landmark_…) para reemplazar modelos borrador sin cambiar código.",
-    ],
-    note: "Todo el contenido clínico es un borrador pendiente de validación por un médico.",
-  },
-};
-
-export const sideProjectsEs: Record<string, { title?: string; summary: string; status?: string }> = {
-  "OrtoSim CUBA": {
-    summary: "Mi tesis de grado: un juego sin conexión que enseña a examinar el hombro en teléfonos Android de gama baja.",
-    status: "Tesis",
-  },
-  "MiPyme OS": {
-    summary: "Sistema de gestión para MiPyMEs cubanas. La base está lista y el primer módulo, catálogo y kardex, está en marcha.",
-    status: "En desarrollo",
-  },
-  "Salary Fund Distribution": {
-    title: "Distribución del Fondo de Salario",
-    summary: "App de escritorio que distribuye un fondo de salario según el Acuerdo 10199/2025, con redondeo exacto al centavo y un build empaquetado que se autoverifica.",
-  },
-  "AC Estudio": { summary: "Sitio interactivo para estudiar Arquitectura de Computadoras, con su propio simulador de ensamblador 8086 y un laboratorio de memoria DDR." },
-  "Lenier Impresiones": { summary: "Sitio web para una imprenta, hecho y entregado para un cliente real y publicado en Vercel.", status: "Cliente real" },
-  "Matemática III": { summary: "Sitio para preparar el examen: teoría paso a paso, ejemplos resueltos y 185 ejercicios autocorregibles." },
-  "Powerball Oracle": { summary: "Analizador de tendencias de lotería que pide a modelos LLM gratuitos justificar cada número. Patrones, no promesas." },
 };
 
 export const teamProjectsEs: Record<string, { kind: string; summary: string; role: string }> = {

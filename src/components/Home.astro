@@ -14,7 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const { caseStudies, sideProjects, teamProjects, building } = localizedProjects(lang);
+const { caseStudies, teamProjects, building } = localizedProjects(lang);
 const caseHref = (slug: string) => localePath(lang, `/work/${slug}/`);
 
 const work = caseStudies
@@ -119,35 +119,6 @@ const team = teamProjects.map((p) => ({ ...p, cover: resolveShots(p.slug, p.shot
           ))
         }
       </ul>
-
-      <h2 class="sub-title">{t.work.alsoBuilt}</h2>
-      <ul class="rows">
-        {
-          sideProjects.map((p) => (
-            <li class="row">
-              <div class="row-name">
-                <h3>
-                  {p.slug ? (
-                    <a href={caseHref(p.slug)}>{p.title}</a>
-                  ) : "url" in p.repo ? (
-                    <a href={p.repo.url} rel="noopener noreferrer" target="_blank">{p.title}</a>
-                  ) : (
-                    p.title
-                  )}
-                </h3>
-                {p.status && <span class="badge">{p.status}</span>}
-              </div>
-              <div class="row-text">
-                <p class="muted">{p.summary}</p>
-                {p.live && (
-                  <a href={p.live} rel="noopener noreferrer" target="_blank">{t.work.live}</a>
-                )}
-              </div>
-              <p class="row-stack muted">{p.stack.join(", ")}</p>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -162,6 +133,7 @@ const team = teamProjects.map((p) => ({ ...p, cover: resolveShots(p.slug, p.shot
               <p class="muted">
                 <a href={`https://github.com/Ranta2025/${b.repo}`} rel="noopener noreferrer" target="_blank">{b.repo}</a>, {b.note.replace(" · ", " + ")}
               </p>
+              <p><a href={caseHref(b.slug)}>{t.building.project}</a></p>
             </li>
           ))
         }
@@ -432,31 +404,6 @@ const team = teamProjects.map((p) => ({ ...p, cover: resolveShots(p.slug, p.shot
     font-size: 1.25rem;
     margin: clamp(3rem, 7vw, 4.5rem) 0 1rem;
   }
-  .rows {
-    border-bottom: 1px solid var(--line);
-  }
-  .row {
-    display: grid;
-    gap: 0.375rem 2rem;
-    padding-block: 1.25rem;
-    border-top: 1px solid var(--line);
-  }
-  .row-name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    align-content: start;
-    gap: 0.375rem 0.625rem;
-  }
-  .row-stack {
-    font-size: 0.9375rem;
-  }
-  @media (min-width: 56rem) {
-    .row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 0.8fr);
-    }
-  }
-
   .tinted {
     background: var(--panel);
   }

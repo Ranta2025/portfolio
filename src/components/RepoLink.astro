@@ -11,17 +11,7 @@ const { repo, lang = "en" } = Astro.props;
 const t = ui[lang].repo;
 ---
 
-{
-  "url" in repo ? (
-    <a class="repo" href={repo.url} rel="noopener noreferrer" target="_blank">
-      {t.source}
-    </a>
-  ) : (
-    <span class="badge" title={t.privateTitle}>
-      {t.private}
-    </span>
-  )
-}
+<a class="repo" href={repo.url} rel="noopener noreferrer" target="_blank">{t.source}</a>
 
 <style>
   .repo {

@@ -1,4 +1,4 @@
-import { buildingEs, caseStudiesEs, sideProjectsEs, teamProjectsEs } from "./projects.es";
+import { buildingEs, caseStudiesEs, teamProjectsEs } from "./projects.es";
 
 export interface Decision {
   choice: string;
@@ -10,7 +10,7 @@ export interface Metric {
   label: string;
 }
 
-export type Repo = { url: string } | { private: true };
+export type Repo = { url: string };
 
 export type Frame = "browser" | "phone" | "landscape" | "window";
 
@@ -43,17 +43,6 @@ export interface CaseStudy {
   featured?: number;
 }
 
-export interface SideProject {
-  title: string;
-  summary: string;
-  stack: string[];
-  repo: Repo;
-  status?: string;
-  live?: string;
-  /** Case-study page for this project, when it has one. */
-  slug?: string;
-}
-
 /** Work done with other people: shown with a description and no link to the code. */
 export interface TeamProject {
   slug: string;
@@ -70,10 +59,11 @@ export interface Building {
   branch: string;
   title: string;
   note: string;
+  /** Case-study page that explains the project. */
+  slug: string;
 }
 
 const gh = (repo: string): Repo => ({ url: `https://github.com/Ranta2025/${repo}` });
-const privateRepo: Repo = { private: true };
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -361,171 +351,6 @@ export const caseStudies: CaseStudy[] = [
       "Paged lists and covering indexes, so years of records open as fast as the first month.",
     ],
   },
-  {
-    slug: "salary-fund",
-    platform: "desktop",
-    title: "Salary Fund Distribution",
-    summary:
-      "Offline desktop app that distributes a public unit's unexecuted salary fund under Cuba's Acuerdo 10199/2025 — reconciled to the cent.",
-    period: "Oct 2026",
-    status: "Feature-complete",
-    kind: "Client work · Desktop · Finance",
-    stack: ["Python", "tkinter", "pytest", "ruff", "PyInstaller", "Excel export"],
-    repo: gh("fondo-salario-acuerdo-10199"),
-    shots: [
-      { file: "fondo-results.png", alt: "Results tab with per-worker amounts", frame: "window" },
-      { file: "fondo-workers.png", alt: "Workers tab with evaluations", frame: "window" },
-    ],
-    metrics: [
-      { value: "100+", label: "pytest tests" },
-      { value: "0.00", label: "rounding drift" },
-      { value: "1", label: "folder to install" },
-      { value: "4", label: "weighted indicators" },
-    ],
-    context:
-      "Acuerdo 10199 (Official Gazette, Aug 2025) lets budgeted units use unexecuted salary funds as staff incentives, but it does not fix the distribution criteria: each unit approves its own. Payroll staff were doing the math by hand.",
-    constraints: [
-      "Offline, on office PCs, for non-technical users.",
-      "Criteria change from one unit to another.",
-      "The money must add up exactly, and every number must be auditable.",
-    ],
-    decisions: [
-      {
-        choice: "Configurable weights and scales instead of hard-coded rules",
-        why: "Defaults follow the reference document (25 / 40 / 20 / 15), but each unit can match its own regulation.",
-      },
-      {
-        choice: "Largest-remainder rounding to the cent",
-        why: "The per-worker amounts always add up to the exact amount being distributed.",
-      },
-      {
-        choice: "Separate domain, persistence, importers, export and UI packages",
-        why: "The calculation is tested on its own, without opening a window.",
-      },
-      {
-        choice: "PyInstaller single-folder build with a --selftest flag",
-        why: "Nothing to install on the target PC, and the built executable proves it starts.",
-      },
-    ],
-    built: [
-      "Areas, positions and workers, editable in the app or imported from Excel/CSV.",
-      "Per-area allocation from vacancies × salary × unexecuted months, then individual coefficients from four indicators.",
-      "Excel report with area amounts, coefficients, pre-payroll and the parameters used, ready to print.",
-    ],
-  },
-  {
-    slug: "ortosim",
-    platform: "mobile",
-    title: "OrtoSim CUBA: Shoulder",
-    summary:
-      "Offline serious game that teaches shoulder orthopedics on low-end Android phones, built entirely with open-source tools.",
-    period: "Oct 2026 — present",
-    status: "Undergraduate thesis · prototype in active development",
-    kind: "Thesis · Mobile · Game engine",
-    stack: ["Godot 4", "GDScript", "GUT", "PocketBase", "Caddy", "JSON Schema", "Blender", "Docker"],
-    repo: privateRepo,
-    shots: [],
-    metrics: [
-      { value: "150", label: "test files (GUT)" },
-      { value: "< 60 MB", label: "APK budget" },
-      { value: "2 GB", label: "RAM target device" },
-      { value: "12", label: "typed case-step kinds" },
-    ],
-    context:
-      "My undergraduate thesis. A medical master's program designed a game to train students in shoulder examination and diagnosis, and I turned its design document into software. The students use low-end Android phones in Cuba, where data is scarce and expensive and app stores are not an option.",
-    constraints: [
-      "Android 7.0+, OpenGL ES 3.0, 2 GB RAM, locked at 30 FPS.",
-      "Fully usable offline; the network is only for updates and optional sync.",
-      "No Play Store: distribution by APK and a self-hosted update server.",
-      "US sanctions block tools like Unity in Cuba, so only open-source software without account activation.",
-      "Clinicians must be able to add new cases without writing code.",
-    ],
-    decisions: [
-      {
-        choice: "Godot 4 with the Compatibility renderer",
-        why: "Open source, no account activation, and its GLES3 renderer runs on the target phones.",
-      },
-      {
-        choice: "Data-driven case engine",
-        why: "A clinical case is a JSON document of typed steps validated with JSON Schema, so content grows without touching code.",
-      },
-      {
-        choice: "Hexagonal architecture inside Godot",
-        why: "The domain is pure GDScript behind ports (ContentRepository, ProgressStore, EventLog, SyncGateway, Clock). It is unit-tested with GUT without opening a scene, with clock and randomness injected for determinism.",
-      },
-      {
-        choice: "Versioned .pck content packs with a SHA-256 manifest",
-        why: "Content updates ship without reinstalling the APK, and integrity is verified on download.",
-      },
-      {
-        choice: "PocketBase for sync, ranking and research telemetry",
-        why: "One self-hosted binary. Events are queued locally as JSONL and synced when a connection appears.",
-      },
-      {
-        choice: "Hard performance budgets",
-        why: "< 50k triangles for the shoulder model with LOD, ≤ 1024 px ETC2 textures, < 100 draw calls per frame — checked, not hoped for.",
-      },
-    ],
-    built: [
-      "Interactive 3D anatomy library with toggleable layers (bones, muscles, nerves, bursae), processed from Z-Anatomy with headless Blender in Docker.",
-      "Case engine with 12 step kinds: anamnesis, palpation on the 3D model, special tests driven by joint angles, differential ranking, treatment timeline and more.",
-      "Configurable gamification, including confidence calibration before each diagnosis.",
-      "A naming contract between 3D assets and code (bone_, muscle_, landmark_…) so draft models can be replaced without code changes.",
-    ],
-    note: "All clinical content is a draft pending validation by a physician.",
-  },
-];
-
-export const sideProjects: SideProject[] = [
-  {
-    title: "OrtoSim CUBA",
-    summary: "My undergraduate thesis: an offline game that teaches shoulder examination on low-end Android phones.",
-    stack: ["Godot 4", "GDScript", "PocketBase"],
-    repo: privateRepo,
-    status: "Thesis",
-    slug: "ortosim",
-  },
-  {
-    title: "MiPyme OS",
-    summary: "Management system for Cuban small businesses. The foundation is ready and the first module, catalog and kardex, is under way.",
-    stack: ["NestJS", "React 19", "PostgreSQL"],
-    repo: gh("mipyme-os"),
-    status: "In development",
-    slug: "mipyme-os",
-  },
-  {
-    title: "Salary Fund Distribution",
-    summary: "Desktop app that distributes a salary fund under Acuerdo 10199/2025, with exact cent rounding and a packaged, self-testing build.",
-    stack: ["Python", "tkinter", "pytest"],
-    repo: gh("fondo-salario-acuerdo-10199"),
-    slug: "salary-fund",
-  },
-  {
-    title: "AC Estudio",
-    summary: "Interactive Computer Architecture study site with its own 8086 assembler simulator and a DDR memory lab.",
-    stack: ["JavaScript", "HTML", "CSS"],
-    repo: gh("ac-estudio"),
-  },
-  {
-    title: "Lenier Impresiones",
-    summary: "Website for a print shop, built and delivered for a real client and hosted on Vercel.",
-    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
-    repo: gh("Lenier-impresiones"),
-    status: "Client work",
-  },
-  {
-    title: "Matemática III",
-    summary: "Exam-prep site: step-by-step theory, worked examples and 185 auto-checked exercises.",
-    stack: ["JavaScript", "MathJax"],
-    repo: privateRepo,
-  },
-  {
-    title: "Powerball Oracle",
-    summary: "Lottery trend analyzer that asks free LLM models to justify each pick. Patterns, not promises.",
-    stack: ["JavaScript", "OpenRouter"],
-    repo: gh("powerball-oracle"),
-    live: "https://ranta2025.github.io/powerball-oracle/",
-  },
 ];
 
 export const teamProjects: TeamProject[] = [
@@ -553,14 +378,14 @@ export const teamProjects: TeamProject[] = [
 
 /** What is moving on my branches right now (update when a branch merges). */
 export const building: Building[] = [
-  { repo: "salon-saas", branch: "feat/m9-caja", title: "Cash register and closing (milestone 9)", note: "Go · React" },
-  { repo: "mipyme-os", branch: "feat/phase-1-catalog", title: "Product catalog and kardex", note: "NestJS · React" },
-  { repo: "gestion-salon", branch: "feat/cliente-movil-api", title: "Client app and API sync", note: "Flutter" },
+  { repo: "salon-saas", branch: "feat/m9-caja", title: "Cash register and closing (milestone 9)", note: "Go · React", slug: "salon-saas" },
+  { repo: "mipyme-os", branch: "feat/phase-1-catalog", title: "Product catalog and kardex", note: "NestJS · React", slug: "mipyme-os" },
+  { repo: "gestion-salon", branch: "feat/cliente-movil-api", title: "Client app and API sync", note: "Flutter", slug: "salon-manager" },
 ];
 
 /** Projects in the requested language; Spanish falls back to English for anything untranslated. */
 export function localizedProjects(lang: "en" | "es") {
-  if (lang === "en") return { caseStudies, sideProjects, teamProjects, building };
+  if (lang === "en") return { caseStudies, teamProjects, building };
   return {
     caseStudies: caseStudies.map((study): CaseStudy => {
       const es = caseStudiesEs[study.slug];
@@ -580,10 +405,6 @@ export function localizedProjects(lang: "en" | "es") {
         note: es.note ?? study.note,
         shots: study.shots.map((shot, i) => ({ ...shot, alt: es.shotAlts?.[i] ?? shot.alt })),
       };
-    }),
-    sideProjects: sideProjects.map((p): SideProject => {
-      const es = sideProjectsEs[p.title];
-      return es ? { ...p, title: es.title ?? p.title, summary: es.summary, status: es.status ?? p.status } : p;
     }),
     teamProjects: teamProjects.map((p): TeamProject => ({ ...p, ...teamProjectsEs[p.slug] })),
     building: building.map((b): Building => ({ ...b, title: buildingEs[b.repo] ?? b.title })),

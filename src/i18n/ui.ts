@@ -29,10 +29,9 @@ export const ui = {
       mobile: "Mobile",
       readCase: "See the project",
       live: "Open it",
-      alsoBuilt: "More projects",
     },
     team: { title: "Team projects", lead: "Private work I share here without a link to the code.", role: "My part" },
-    building: { title: "What I am working on now" },
+    building: { title: "What I am working on now", project: "About the project" },
     ai: {
       title: "How I use AI",
       badge: "Open source · MIT",
@@ -71,7 +70,7 @@ export const ui = {
       cvEn: "CV (English)",
       cvEs: "CV (Español)",
     },
-    repo: { source: "Source on GitHub", private: "Private code, demo on request", privateTitle: "Private repository. A walkthrough or code sample is available on request." },
+    repo: { source: "Source on GitHub" },
     case: {
       all: "All projects",
       keyNumbers: "Key numbers",
@@ -110,10 +109,9 @@ export const ui = {
       mobile: "Móvil",
       readCase: "Ver el proyecto",
       live: "Abrirlo",
-      alsoBuilt: "Más proyectos",
     },
     team: { title: "Proyectos en equipo", lead: "Trabajo privado que muestro aquí sin enlace al código.", role: "Mi parte" },
-    building: { title: "En qué estoy trabajando ahora" },
+    building: { title: "En qué estoy trabajando ahora", project: "Sobre el proyecto" },
     ai: {
       title: "Cómo uso la IA",
       badge: "Código abierto · MIT",
@@ -152,7 +150,7 @@ export const ui = {
       cvEn: "CV (English)",
       cvEs: "CV (Español)",
     },
-    repo: { source: "Código en GitHub", private: "Código privado, demo a pedido", privateTitle: "Repositorio privado. Puedo mostrar una demo o un fragmento de código a pedido." },
+    repo: { source: "Código en GitHub" },
     case: {
       all: "Todos los proyectos",
       keyNumbers: "Números clave",
