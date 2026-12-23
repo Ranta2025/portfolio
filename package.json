@@ -2,7 +2,7 @@
   "name": "rafael-tanda-portfolio",
   "type": "module",
   "version": "1.0.0",
-  "description": "Personal portfolio of Rafael Antonio Tanda Pretel — Backend Engineer",
+  "description": "Personal portfolio of Rafael Antonio Tanda Pretel, junior web and mobile developer",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
