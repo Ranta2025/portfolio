@@ -333,24 +333,10 @@ const team = teamProjects.map((p) => ({ ...p, cover: resolveShots(p.slug, p.shot
     bottom: 0;
     width: 27%;
   }
-  .hero-phone :global(.device-body) {
-    padding: 0.2rem;
-    border-radius: 1rem;
-  }
-  .hero-phone :global(.device-screen) {
-    border-radius: 0.8rem;
-  }
   @media (min-width: 64rem) {
     .hero {
       grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: 4rem;
-    }
-    .hero-phone :global(.device-body) {
-      padding: 0.3rem;
-      border-radius: 1.15rem;
-    }
-    .hero-phone :global(.device-screen) {
-      border-radius: 0.9rem;
     }
   }
 
@@ -389,13 +375,6 @@ const team = teamProjects.map((p) => ({ ...p, cover: resolveShots(p.slug, p.shot
   }
   .cover--phones :global(.device) {
     width: min(38%, 12rem);
-  }
-  .cover--phones :global(.device-body) {
-    padding: 0.3rem;
-    border-radius: 1.15rem;
-  }
-  .cover--phones :global(.device-screen) {
-    border-radius: 0.9rem;
   }
   .cover-name {
     align-self: center;
